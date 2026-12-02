@@ -1,0 +1,219 @@
+import { url, wa, pageHero, waButton, divider, chakana, placeCards, ausangatePicture } from '../components.mjs';
+
+// Textos de los lugares: borradores (propuesta) hasta tener los textos de Willkamaru.
+const P = {
+  huchuy: {
+    es: {
+      name: 'Huchuy Qosqo', meaning: 'El pequeño Cusco', art: 'art-huchuy',
+      intro: 'Caminata con Wachuma hacia un antiguo centro inca que mira al Valle Sagrado.',
+      text: [
+        'Huchuy Qosqo significa “el pequeño Cusco”. Es un antiguo sitio inca en lo alto del Valle Sagrado, con terrazas, muros de piedra y una vista abierta a los Apus nevados.',
+        'Caminamos con el abuelo Wachuma desde el amanecer, en silencio y en ceremonia, dejando que la medicina y la montaña nos muestren lo que necesitamos ver. Willkamaru guía el camino con cantos, ofrendas y la lectura de la hoja de coca.',
+      ],
+      dates: 'Primer y tercer viernes de cada mes',
+      calendarTitle: 'Próximas fechas',
+      calendarIntro: 'Elige una fecha y se abrirá WhatsApp con tu mensaje listo para enviar.',
+    },
+    en: {
+      name: 'Huchuy Qosqo', meaning: 'Little Cusco', art: 'art-huchuy',
+      intro: 'A Wachuma walk to an ancient Inca center overlooking the Sacred Valley.',
+      text: [
+        'Huchuy Qosqo means “little Cusco”. It is an ancient Inca site high above the Sacred Valley, with terraces, stone walls and a wide view of the snow-capped Apus.',
+        'We walk with grandfather Wachuma from early morning, in silence and in ceremony, letting the medicine and the mountain show us what we need to see. Willkamaru guides the way with songs, offerings and the reading of the coca leaves.',
+      ],
+      dates: 'First and third Friday of every month',
+      calendarTitle: 'Upcoming dates',
+      calendarIntro: 'Choose a date and WhatsApp will open with your message ready to send.',
+    },
+  },
+  killarumiyoq: {
+    es: {
+      name: 'Killarumiyoq', meaning: 'La piedra de la luna', art: 'art-killa',
+      intro: 'Caminata con Wachuma a un santuario de piedra dedicado a la Mama Killa.',
+      text: [
+        'Killarumiyoq significa “donde está la piedra de la luna”. Es un santuario de rocas talladas en la provincia de Anta, en el Cusco, ligado a la energía femenina de la Mama Killa, la madre luna.',
+        'Es un lugar para sanar el linaje femenino, escuchar la intuición y reconciliarnos con nuestros ciclos, acompañados por la medicina Wachuma.',
+      ],
+    },
+    en: {
+      name: 'Killarumiyoq', meaning: 'The stone of the moon', art: 'art-killa',
+      intro: 'A Wachuma walk to a stone sanctuary dedicated to Mama Killa.',
+      text: [
+        'Killarumiyoq means “where the stone of the moon is”. It is a sanctuary of carved rocks in the province of Anta, Cusco, linked to the feminine energy of Mama Killa, mother moon.',
+        'It is a place to heal the feminine lineage, listen to our intuition and make peace with our cycles, accompanied by the Wachuma medicine.',
+      ],
+    },
+  },
+  kinsa: {
+    es: {
+      name: 'Kinsa Ccocha', meaning: 'Las tres lagunas', art: 'art-kinsa',
+      intro: 'Caminata con Wachuma hacia tres lagunas de altura en las montañas del Cusco.',
+      text: [
+        'Kinsa Ccocha significa “tres lagunas”. Sus aguas de altura, de color turquesa, son un espacio de limpieza y de renovación.',
+        'Caminamos con la medicina hasta las lagunas para hacer ofrendas al agua, soltar lo que pesa y volver a fluir.',
+      ],
+    },
+    en: {
+      name: 'Kinsa Ccocha', meaning: 'The three lagoons', art: 'art-kinsa',
+      intro: 'A Wachuma walk to three high-altitude lagoons in the mountains of Cusco.',
+      text: [
+        'Kinsa Ccocha means “three lagoons”. Their turquoise high-mountain waters are a place of cleansing and renewal.',
+        'We walk with the medicine to the lagoons to make offerings to the water, let go of what weighs on us and begin to flow again.',
+      ],
+    },
+  },
+  ausangate: {
+    es: {
+      name: 'Ausangate', meaning: 'El Apu mayor del Cusco', photo: true,
+      intro: 'Caminata con Wachuma a los pies del Apu más venerado del sur andino.',
+      text: [
+        'El Apu Ausangate, de 6384 metros, es la montaña más sagrada del Cusco. Sus nieves alimentan lagunas turquesa y ríos que dan vida a los valles, y cada año miles de peregrinos llegan a sus faldas en la fiesta del Qoyllur Rit’i.',
+        'Caminar con la Wachuma frente al Ausangate es pedir permiso al Apu, ofrecerle nuestro agradecimiento y recibir su fuerza para volver al centro.',
+      ],
+    },
+    en: {
+      name: 'Ausangate', meaning: 'The great Apu of Cusco', photo: true,
+      intro: 'A Wachuma walk at the foot of the most revered Apu of the southern Andes.',
+      text: [
+        'Apu Ausangate, at 6,384 meters, is the most sacred mountain of Cusco. Its snows feed turquoise lagoons and rivers that give life to the valleys, and every year thousands of pilgrims come to its slopes for the Qoyllur Rit’i festival.',
+        'Walking with Wachuma before Ausangate is asking the Apu for permission, offering our gratitude and receiving its strength to return to our center.',
+      ],
+    },
+  },
+};
+
+const L = {
+  es: {
+    home: 'Inicio', walks: 'Caminatas',
+    title: 'Caminatas con Wachuma',
+    description: 'Caminatas con la medicina Wachuma a lugares sagrados del Cusco: Huchuy Qosqo, Killarumiyoq, Kinsa Ccocha y Ausangate.',
+    eyebrow: 'Medicina sagrada Wachuma',
+    intro: 'Caminamos con el abuelo Wachuma hacia lugares sagrados del Cusco, donde las Wak’as y los Apus nos acompañan en el camino interior.',
+    huchuyTitle: 'Huchuy Qosqo: primer y tercer viernes de cada mes',
+    huchuyText: 'La caminata a Huchuy Qosqo tiene fechas fijas. Elige una fecha y reserva por WhatsApp.',
+    otherTitle: 'Caminatas grupales o privadas',
+    otherText: 'Killarumiyoq, Kinsa Ccocha y Ausangate se organizan bajo consulta, en grupo o de forma privada.',
+    ask: 'Pregunta por caminatas grupales o privadas',
+    askMsg: (n) => `Hola, quiero información sobre caminatas grupales o privadas a ${n}.`,
+    bookMsg: 'Hola, quiero reservar la caminata a Huchuy Qosqo.',
+    book: 'Reservar por WhatsApp',
+    otherPlaces: 'Killarumiyoq, Kinsa Ccocha o Ausangate',
+    wachumaLink: 'Lee sobre la medicina Wachuma, su preparación y contraindicaciones',
+    when: 'Fechas', booking: 'Reserva', bookingVal: 'Solo por WhatsApp', onRequest: 'Bajo consulta', medicine: 'Medicina', group: 'Modalidad', groupVal: 'Grupal o privada',
+    others: 'Otras caminatas',
+    soon: 'Pronto añadiremos fotos, el itinerario del día, la duración y qué llevar.',
+  },
+  en: {
+    home: 'Home', walks: 'Walks',
+    title: 'Walks with Wachuma',
+    description: 'Walks with the Wachuma medicine to sacred places around Cusco: Huchuy Qosqo, Killarumiyoq, Kinsa Ccocha and Ausangate.',
+    eyebrow: 'Sacred medicine Wachuma',
+    intro: 'We walk with grandfather Wachuma to sacred places around Cusco, where the Wak’as and the Apus accompany us on the inner path.',
+    huchuyTitle: 'Huchuy Qosqo: first and third Friday of every month',
+    huchuyText: 'The walk to Huchuy Qosqo has fixed dates. Choose a date and book on WhatsApp.',
+    otherTitle: 'Group or private walks',
+    otherText: 'Killarumiyoq, Kinsa Ccocha and Ausangate are arranged on request, as a group or privately.',
+    ask: 'Ask about group or private walks',
+    askMsg: (n) => `Hello, I would like information about group or private walks to ${n}.`,
+    bookMsg: 'Hello, I would like to book the Huchuy Qosqo walk.',
+    book: 'Book on WhatsApp',
+    otherPlaces: 'Killarumiyoq, Kinsa Ccocha or Ausangate',
+    wachumaLink: 'Read about the Wachuma medicine, preparation and contraindications',
+    when: 'Dates', booking: 'Booking', bookingVal: 'WhatsApp only', onRequest: 'On request', medicine: 'Medicine', group: 'Format', groupVal: 'Group or private',
+    others: 'Other walks',
+    soon: 'Photos, the day’s itinerary, duration and what to bring are coming soon.',
+  },
+};
+
+const overview = (lang) => {
+  const c = L[lang];
+  return {
+    title: c.title,
+    description: c.description,
+    body: `
+${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: [[url(lang, 'home'), c.home]], photo: true })}
+
+<section class="section">
+  <div class="wrap">
+    ${placeCards(lang)}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>${c.huchuyTitle}</h2>
+      <p>${c.huchuyText}</p>
+    </div>
+    <div class="calendar" data-calendar data-months="3"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow center reveal">
+    ${chakana('chakana big')}
+    <h2>${c.otherTitle}</h2>
+    <p>${c.otherText}</p>
+    <div class="actions">${waButton(c.ask, c.askMsg(c.otherPlaces))}</div>
+    <p style="margin-top:2rem"><a href="${url(lang, 'wachuma')}">${c.wachumaLink} →</a></p>
+  </div>
+</section>`,
+  };
+};
+
+const placePage = (key) => (lang) => {
+  const c = L[lang];
+  const p = P[key][lang];
+  const isHuchuy = key === 'huchuy';
+  const facts = isHuchuy
+    ? [[c.when, p.dates], [c.booking, c.bookingVal], [c.medicine, 'Wachuma']]
+    : [[c.when, c.onRequest], [c.group, c.groupVal], [c.booking, c.bookingVal], [c.medicine, 'Wachuma']];
+  const others = Object.keys(P).filter((k) => k !== key);
+  return {
+    title: `${p.name} · ${c.title}`,
+    description: `${p.intro}`,
+    body: `
+${p.photo
+    ? pageHero({ eyebrow: p.meaning, title: p.name, intro: p.intro, crumbs: [[url(lang, 'home'), c.home], [url(lang, 'caminatas'), c.walks]], photo: true })
+    : `<section class="page-hero ${p.art}" style="position:relative"><div class="wrap">
+        <p class="breadcrumb"><a href="${url(lang, 'home')}">${c.home}</a> / <a href="${url(lang, 'caminatas')}">${c.walks}</a></p>
+        <p class="eyebrow">${p.meaning}</p><h1>${p.name}</h1><p>${p.intro}</p></div></section>`}
+
+<section class="section">
+  <div class="wrap narrow reveal">
+    <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    ${divider()}
+    ${p.text.map((t) => `<p class="lead">${t}</p>`).join('')}
+    <p class="muted">${c.soon}</p>
+    <div class="actions">
+      ${isHuchuy ? waButton(c.book, c.bookMsg) : waButton(c.ask, c.askMsg(p.name))}
+      <a class="btn btn-ghost" href="${url(lang, 'wachuma')}">Wachuma</a>
+    </div>
+  </div>
+</section>
+
+${isHuchuy ? `
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head reveal"><h2>${p.calendarTitle}</h2><p>${p.calendarIntro}</p></div>
+    <div class="calendar" data-calendar data-months="3"></div>
+  </div>
+</section>` : ''}
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2 class="reveal">${c.others}</h2>
+    <div class="grid grid-3">
+      ${others.map((k) => `<a class="card shop-card reveal" href="${url(lang, k)}"><h3>${P[k][lang].name}</h3><p class="muted">${P[k][lang].meaning}</p></a>`).join('')}
+    </div>
+  </div>
+</section>`,
+  };
+};
+
+const pages = [{ key: 'caminatas', es: overview('es'), en: overview('en') }];
+for (const key of Object.keys(P)) {
+  const f = placePage(key);
+  pages.push({ key, es: f('es'), en: f('en') });
+}
+export default pages;
