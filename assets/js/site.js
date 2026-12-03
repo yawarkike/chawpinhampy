@@ -80,4 +80,29 @@
     const link = el.closest('[data-next-wrap]')?.querySelector('[data-next-link]');
     if (link) link.href = waLink(msg(next));
   });
+  // ----- Willkamaru: cortina. La foto queda fija y la sección se apaga mientras la siguiente la cubre -----
+  const panel = document.querySelector('[data-curtain]');
+  if (panel) {
+    const next = panel.nextElementSibling;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ticking = false;
+    const setTop = () => panel.style.setProperty('--curtain-top', Math.min(0, window.innerHeight - panel.offsetHeight) + 'px');
+    const update = () => {
+      ticking = false;
+      if (!next || reduce) return;
+      const top = next.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, (window.innerHeight - top) / window.innerHeight));
+      panel.style.setProperty('--fade', p.toFixed(3));
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    setTop(); update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { setTop(); onScroll(); });
+  }
+
+  // ----- Tarjetas de caminatas: pequeño movimiento al tocarlas en el móvil -----
+  document.querySelectorAll('.place-card').forEach((card) => {
+    card.addEventListener('touchstart', () => card.classList.add('touch'), { passive: true });
+    ['touchend', 'touchcancel'].forEach((ev) => card.addEventListener(ev, () => setTimeout(() => card.classList.remove('touch'), 250), { passive: true }));
+  });
 })();

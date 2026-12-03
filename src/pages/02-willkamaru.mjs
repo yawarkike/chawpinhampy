@@ -95,7 +95,7 @@ ${pageHero({ eyebrow: c.eyebrow, title: 'Willkamaru Huallpa', intro: c.intro, cr
       ${divider()}
       ${c.who.map((p) => `<p class="lead">${p}</p>`).join('')}
     </div>
-    <div class="portrait-placeholder reveal"><div>${chakana()}<p>${c.portrait}</p></div></div>
+    <figure class="frame reveal" style="margin:0;aspect-ratio:4/5"><img src="/assets/img/willkamaru-killa-1200.webp" alt="Willkamaru Huallpa" loading="lazy" decoding="async" style="object-position:52% 40%"></figure>
   </div>
 </section>
 

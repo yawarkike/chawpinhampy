@@ -82,6 +82,13 @@ const P = {
   },
 };
 
+const PHOTOS = {
+  huchuy: { src: '/assets/img/huchuy-qosqo.webp', pos: '50% 60%' },
+  killarumiyoq: { src: '/assets/img/killarumiyoq-1024.webp', pos: '50% 45%' },
+  kinsa: { src: '/assets/img/kinsa-ccocha.webp', pos: '50% 55%' },
+  ausangate: { src: '/assets/img/ausangate-hero-3x2-1024.webp', pos: '50% 35%' },
+};
+
 const L = {
   es: {
     home: 'Inicio', walks: 'Caminatas',
@@ -173,11 +180,13 @@ const placePage = (key) => (lang) => {
     title: `${p.name} · ${c.title}`,
     description: `${p.intro}`,
     body: `
-${p.photo
-    ? pageHero({ eyebrow: p.meaning, title: p.name, intro: p.intro, crumbs: [[url(lang, 'home'), c.home], [url(lang, 'caminatas'), c.walks]], photo: true })
-    : `<section class="page-hero ${p.art}" style="position:relative"><div class="wrap">
-        <p class="breadcrumb"><a href="${url(lang, 'home')}">${c.home}</a> / <a href="${url(lang, 'caminatas')}">${c.walks}</a></p>
-        <p class="eyebrow">${p.meaning}</p><h1>${p.name}</h1><p>${p.intro}</p></div></section>`}
+<section class="page-hero">
+  <picture><img src="${PHOTOS[key].src}" alt="${p.name}" fetchpriority="high" decoding="async" style="object-position:${PHOTOS[key].pos}"></picture>
+  <div class="wrap">
+    <p class="breadcrumb"><a href="${url(lang, 'home')}">${c.home}</a> / <a href="${url(lang, 'caminatas')}">${c.walks}</a></p>
+    <p class="eyebrow">${p.meaning}</p><h1>${p.name}</h1><p>${p.intro}</p>
+  </div>
+</section>
 
 <section class="section">
   <div class="wrap narrow reveal">

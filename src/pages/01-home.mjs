@@ -8,10 +8,9 @@ const T = {
     heroAlt: 'El nevado Ausangate y su laguna turquesa, en el Cusco',
     eyebrow: 'Sabiduría ancestral de los Andes',
     subtitle: 'La medicina del centro',
-    intro: 'En quechua, chawpi es el centro y hampi es la medicina. Chawpi es el punto de encuentro entre fuerzas, mundos y dimensiones; hampi es el remedio que cura. Chawpin Hampy es la medicina que nos devuelve al equilibrio, guiada por la sabiduría ancestral de los Andes.',
+    intro: 'En quechua, chawpi es el centro y hampi es la medicina. Chawpin Hampy es la medicina que nos devuelve al equilibrio, guiada por la sabiduría ancestral de los Andes.',
     btnWalks: 'Conoce las caminatas',
     btnWa: 'Escríbenos por WhatsApp',
-    trust: 'Linaje Huallpa · Wak’a Kamayuq · Cusco, Perú',
     aboutEyebrow: 'Willkamaru Huallpa',
     aboutTitle: 'La antigua sabiduría de los Andes',
     about: [
@@ -20,17 +19,7 @@ const T = {
       'En el programa Hampeq, Willkamaru compartirá con nosotros su experiencia y sus prácticas para que conectemos con la sabiduría y las tradiciones andinas. A través de historias, conceptos, rituales y ofrendas, caminaremos hacia la sanación interior, conectando con quienes nos dan nuestros dones y talentos: nuestros ancestros y las fuerzas de la naturaleza que nos sostienen.',
     ],
     aboutBtn: 'Conoce a Willkamaru',
-    portrait: 'Elegido por el rayo',
-    pathEyebrow: 'Tu camino',
-    pathTitle: '¿En qué parte de tu camino estás?',
-    pathIntro: 'Cada persona llega en un momento distinto. Estos son los pasos que suelen seguir quienes caminan con nosotros.',
-    steps: [
-      ['Lectura de coca', 'Kuka Qhaway', 'Empieza escuchando lo que la Mama Coca tiene para decirte.', 'medicina', 'Ver servicio'],
-      ['Limpieza', 'Hucha Pichay', 'Suelta la energía pesada que no te deja avanzar.', 'medicina', 'Ver limpiezas'],
-      ['Wachuma', 'Caminata con medicina', 'Camina con el abuelo Wachuma hacia tu centro.', 'caminatas', 'Ver caminatas'],
-      ['Qarpay', 'Iniciación', 'Recibe la iniciación de las Wak’as y despierta tu semilla de luz.', 'escuela', 'Ver iniciaciones'],
-      ['Escuela', 'Inca Paqo', 'Aprende las técnicas andinas para sanarte y acompañar a otros.', 'escuela', 'Ver escuela'],
-    ],
+    photoAlt: 'Willkamaru Huallpa con su poncho ceremonial junto a muros incas',
     walksEyebrow: 'Medicina sagrada Wachuma',
     walksTitle: 'Caminatas con Wachuma',
     walksIntro: 'Caminamos con el abuelo Wachuma hacia lugares sagrados del Cusco, donde las Wak’as y los Apus nos acompañan en el camino interior.',
@@ -70,10 +59,9 @@ const T = {
     heroAlt: 'Ausangate mountain and its turquoise lagoon, in Cusco',
     eyebrow: 'Ancestral wisdom of the Andes',
     subtitle: 'The medicine of the center',
-    intro: 'In Quechua, chawpi is the center and hampi is medicine. Chawpi is the meeting point between forces, worlds and dimensions; hampi is the remedy that heals. Chawpin Hampy is the medicine that brings us back into balance, guided by the ancestral wisdom of the Andes.',
+    intro: 'In Quechua, chawpi is the center and hampi is medicine. Chawpin Hampy is the medicine that brings us back into balance, guided by the ancestral wisdom of the Andes.',
     btnWalks: 'Explore the walks',
     btnWa: 'Message us on WhatsApp',
-    trust: 'Huallpa lineage · Wak’a Kamayuq · Cusco, Peru',
     aboutEyebrow: 'Willkamaru Huallpa',
     aboutTitle: 'The ancient wisdom of the Andes',
     about: [
@@ -82,17 +70,7 @@ const T = {
       'In the Hampeq program, Willkamaru will share his experience and his practices with us so that we can connect with Andean wisdom and traditions. Through stories, teachings, rituals and offerings, we will walk toward inner healing, connecting with those who give us our gifts and talents: our ancestors and the forces of nature that sustain us.',
     ],
     aboutBtn: 'Meet Willkamaru',
-    portrait: 'Chosen by lightning',
-    pathEyebrow: 'Your path',
-    pathTitle: 'Where are you on your path?',
-    pathIntro: 'Everyone arrives at a different moment. These are the steps most people take when they walk with us.',
-    steps: [
-      ['Coca reading', 'Kuka Qhaway', 'Begin by listening to what Mama Coca has to tell you.', 'medicina', 'See the reading'],
-      ['Cleansing', 'Hucha Pichay', 'Release the heavy energy that keeps you from moving forward.', 'medicina', 'See cleansings'],
-      ['Wachuma', 'Medicine walk', 'Walk with grandfather Wachuma toward your center.', 'caminatas', 'See the walks'],
-      ['Qarpay', 'Initiation', 'Receive the initiation of the Wak’as and awaken your seed of light.', 'escuela', 'See initiations'],
-      ['School', 'Inca Paqo', 'Learn Andean techniques to heal yourself and accompany others.', 'escuela', 'See the school'],
-    ],
+    photoAlt: 'Willkamaru Huallpa in his ceremonial poncho beside Inca stone walls',
     walksEyebrow: 'Sacred medicine Wachuma',
     walksTitle: 'Walks with Wachuma',
     walksIntro: 'We walk with grandfather Wachuma to sacred places around Cusco, where the Wak’as and the Apus accompany us on the inner path.',
@@ -145,46 +123,26 @@ const build = (lang) => {
       <a class="btn btn-primary" href="${url(lang, 'caminatas')}">${c.btnWalks}</a>
       ${waButton(c.btnWa, '', 'btn-light')}
     </div>
-    <p class="trust">${c.trust}</p>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap split wide-left">
-    <div class="reveal">
+<section class="curtain-panel" data-curtain aria-labelledby="sobre-willkamaru">
+  <picture class="curtain-bg">
+    <source media="(max-width: 700px)" srcset="/assets/img/willkamaru-killa-640.webp">
+    <img src="/assets/img/willkamaru-killa-1200.webp" alt="${c.photoAlt}" loading="lazy" decoding="async" width="1200" height="800">
+  </picture>
+  <div class="wrap curtain-content">
+    <div class="curtain-text">
       <p class="eyebrow">${c.aboutEyebrow}</p>
-      <h2>${c.aboutTitle}</h2>
+      <h2 id="sobre-willkamaru">${c.aboutTitle}</h2>
       ${divider()}
       ${c.about.map((p) => `<p>${p}</p>`).join('')}
-      <div class="actions"><a class="btn btn-ghost" href="${url(lang, 'willkamaru')}">${c.aboutBtn}</a></div>
-    </div>
-    <div class="portrait-placeholder reveal">
-      <div>${chakana()}<p>${c.portrait}</p></div>
+      <div class="actions"><a class="btn btn-light" href="${url(lang, 'willkamaru')}">${c.aboutBtn}</a></div>
     </div>
   </div>
 </section>
 
-<section class="section section-alt">
-  <div class="wrap">
-    <div class="section-head center reveal">
-      <p class="eyebrow">${c.pathEyebrow}</p>
-      <h2>${c.pathTitle}</h2>
-      <p>${c.pathIntro}</p>
-    </div>
-    <ol class="path">
-      ${c.steps.map(([name, q, text, key, link], i) => `
-      <li class="reveal">
-        <span class="num">0${i + 1}</span>
-        <h3>${name}</h3>
-        <span class="q">${q}</span>
-        <p>${text}</p>
-        <a href="${url(lang, key)}">${link} →</a>
-      </li>`).join('')}
-    </ol>
-  </div>
-</section>
-
-<section class="section">
+<section class="section curtain-next">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">${c.walksEyebrow}</p>

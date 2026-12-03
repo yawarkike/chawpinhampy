@@ -27,22 +27,22 @@ export const pageHero = ({ eyebrow, title, intro, crumbs = [], photo = false, va
 // Lugares de caminata (compartido por inicio y caminatas)
 export const places = {
   es: [
-    { key: 'huchuy', name: 'Huchuy Qosqo', meaning: 'El pequeño Cusco', art: 'art-huchuy', tag: 'Primer y tercer viernes', tagCls: 'oro' },
-    { key: 'killarumiyoq', name: 'Killarumiyoq', meaning: 'La piedra de la luna', art: 'art-killa', tag: 'Bajo consulta' },
-    { key: 'kinsa', name: 'Kinsa Ccocha', meaning: 'Las tres lagunas', art: 'art-kinsa', tag: 'Bajo consulta' },
-    { key: 'ausangate', name: 'Ausangate', meaning: 'El Apu mayor del Cusco', photo: true, tag: 'Bajo consulta' },
+    { key: 'huchuy', name: 'Huchuy Qosqo', meaning: 'El pequeño Cusco', img: '/assets/img/huchuy-qosqo.webp', tag: 'Primer y tercer viernes', tagCls: 'oro' },
+    { key: 'killarumiyoq', name: 'Killarumiyoq', meaning: 'La piedra de la luna', img: '/assets/img/killarumiyoq-640.webp', tag: 'Bajo consulta' },
+    { key: 'kinsa', name: 'Kinsa Ccocha', meaning: 'Las tres lagunas', img: '/assets/img/kinsa-ccocha.webp', tag: 'Bajo consulta' },
+    { key: 'ausangate', name: 'Ausangate', meaning: 'El Apu mayor del Cusco', img: '/assets/img/ausangate-hero-3x2-640.webp', tag: 'Bajo consulta' },
   ],
   en: [
-    { key: 'huchuy', name: 'Huchuy Qosqo', meaning: 'Little Cusco', art: 'art-huchuy', tag: '1st and 3rd Friday', tagCls: 'oro' },
-    { key: 'killarumiyoq', name: 'Killarumiyoq', meaning: 'The stone of the moon', art: 'art-killa', tag: 'On request' },
-    { key: 'kinsa', name: 'Kinsa Ccocha', meaning: 'The three lagoons', art: 'art-kinsa', tag: 'On request' },
-    { key: 'ausangate', name: 'Ausangate', meaning: 'The great Apu of Cusco', photo: true, tag: 'On request' },
+    { key: 'huchuy', name: 'Huchuy Qosqo', meaning: 'Little Cusco', img: '/assets/img/huchuy-qosqo.webp', tag: '1st and 3rd Friday', tagCls: 'oro' },
+    { key: 'killarumiyoq', name: 'Killarumiyoq', meaning: 'The stone of the moon', img: '/assets/img/killarumiyoq-640.webp', tag: 'On request' },
+    { key: 'kinsa', name: 'Kinsa Ccocha', meaning: 'The three lagoons', img: '/assets/img/kinsa-ccocha.webp', tag: 'On request' },
+    { key: 'ausangate', name: 'Ausangate', meaning: 'The great Apu of Cusco', img: '/assets/img/ausangate-hero-3x2-640.webp', tag: 'On request' },
   ],
 };
 
 export const placeCards = (lang) => `<div class="grid grid-4">${places[lang].map((p) => `
-  <a class="place-card reveal" href="${url(lang, p.key)}">
-    <div class="bg ${p.art || ''}">${p.photo ? `<img src="/assets/img/ausangate-hero-3x2-640.webp" alt="" loading="lazy" decoding="async" width="640" height="427">` : ''}</div>
+  <a class="place-card" href="${url(lang, p.key)}">
+    <div class="bg"><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async"></div>
     <div class="body">
       <span class="tag ${p.tagCls || ''}">${p.tag}</span>
       <h3>${p.name}</h3>
