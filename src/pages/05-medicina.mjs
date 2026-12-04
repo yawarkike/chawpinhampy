@@ -6,6 +6,7 @@ const T = {
     title: 'Inka Medicina',
     description: 'Lectura de coca, ofrendas a la Pachamama, ceremonias de prosperidad, recuperación del alma, limpiezas espirituales y Sami con Willkamaru Huallpa.',
     eyebrow: 'Ceremonias y sanación andina',
+    heroAlt: 'Willkamaru Huallpa soplando una ofrenda envuelta en tela frente a las montañas',
     intro: 'Lecturas, ofrendas, limpiezas y recuperación del alma, con técnicas transmitidas por el linaje Huallpa.',
     crumbs: [['/', 'Inicio']],
     book: 'Reservar por WhatsApp',
@@ -30,15 +31,12 @@ const T = {
     ],
     samiBook: 'Reservar una sesión de Sami',
     samiMsg: 'Hola, quiero reservar una sesión de Sami.',
-    ctaTitle: '¿No sabes por dónde empezar?',
-    cta: 'Muchas personas empiezan con una lectura de la hoja de coca. Escríbenos y te orientamos.',
-    ctaWa: 'Escribir por WhatsApp',
-    ctaMsg: 'Hola, quiero orientación para elegir una ceremonia o sanación.',
   },
   en: {
     title: 'Inka Medicine',
     description: 'Coca leaf reading, offerings to Pachamama, prosperity ceremonies, soul retrieval, spiritual cleansings and Sami with Willkamaru Huallpa.',
     eyebrow: 'Andean ceremonies and healing',
+    heroAlt: 'Willkamaru Huallpa blowing his prayer into a cloth-wrapped offering before the mountains',
     intro: 'Readings, offerings, cleansings and soul retrieval, with techniques handed down by the Huallpa lineage.',
     crumbs: [['/en/', 'Home']],
     book: 'Book on WhatsApp',
@@ -63,10 +61,6 @@ const T = {
     ],
     samiBook: 'Book a Sami session',
     samiMsg: 'Hello, I would like to book a Sami session.',
-    ctaTitle: 'Not sure where to begin?',
-    cta: 'Many people start with a coca leaf reading. Write to us and we will guide you.',
-    ctaWa: 'Message on WhatsApp',
-    ctaMsg: 'Hello, I would like guidance choosing a ceremony or healing.',
   },
 };
 
@@ -76,7 +70,7 @@ const build = (lang) => {
     title: c.title,
     description: c.description,
     body: `
-${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumbs })}
+${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumbs, alt: c.heroAlt, image: { src: '/assets/img/medicina-hero-1179.webp', pos: '30% 30%', cls: 'text-right' } })}
 
 <section class="section">
   <div class="wrap">
@@ -104,15 +98,6 @@ ${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumb
       ${c.benefits.map((p) => `<p>${p}</p>`).join('')}
       <div class="actions">${waButton(c.samiBook, c.samiMsg)}</div>
     </div>
-  </div>
-</section>
-
-<section class="section cta">
-  <div class="wrap narrow reveal">
-    ${chakana('chakana big')}
-    <h2>${c.ctaTitle}</h2>
-    <p>${c.cta}</p>
-    <div class="actions">${waButton(c.ctaWa, c.ctaMsg)}</div>
   </div>
 </section>`,
   };
