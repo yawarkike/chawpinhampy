@@ -27,13 +27,13 @@ export const pageHero = ({ eyebrow, title, intro, crumbs = [], photo = false, va
 // Lugares de caminata (compartido por inicio y caminatas)
 export const places = {
   es: [
-    { key: 'huchuy', name: 'Huchuy Qosqo', meaning: 'El pequeño Cusco', img: '/assets/img/huchuy-qosqo.webp', tag: 'Primer y tercer viernes', tagCls: 'oro' },
+    { key: 'huchuy', name: 'Huchuy Qosqo', meaning: 'El pequeño Cusco', img: '/assets/img/huchuy-qosqo-640.webp', tag: 'Primer y tercer viernes', tagCls: 'oro' },
     { key: 'killarumiyoq', name: 'Killarumiyoq', meaning: 'La piedra de la luna', img: '/assets/img/killarumiyoq-640.webp', tag: 'Bajo consulta' },
     { key: 'kinsa', name: 'Kinsa Ccocha', meaning: 'Las tres lagunas', img: '/assets/img/kinsa-ccocha.webp', tag: 'Bajo consulta' },
     { key: 'ausangate', name: 'Ausangate', meaning: 'El Apu mayor del Cusco', img: '/assets/img/ausangate-hero-3x2-640.webp', tag: 'Bajo consulta' },
   ],
   en: [
-    { key: 'huchuy', name: 'Huchuy Qosqo', meaning: 'Little Cusco', img: '/assets/img/huchuy-qosqo.webp', tag: '1st and 3rd Friday', tagCls: 'oro' },
+    { key: 'huchuy', name: 'Huchuy Qosqo', meaning: 'Little Cusco', img: '/assets/img/huchuy-qosqo-640.webp', tag: '1st and 3rd Friday', tagCls: 'oro' },
     { key: 'killarumiyoq', name: 'Killarumiyoq', meaning: 'The stone of the moon', img: '/assets/img/killarumiyoq-640.webp', tag: 'On request' },
     { key: 'kinsa', name: 'Kinsa Ccocha', meaning: 'The three lagoons', img: '/assets/img/kinsa-ccocha.webp', tag: 'On request' },
     { key: 'ausangate', name: 'Ausangate', meaning: 'The great Apu of Cusco', img: '/assets/img/ausangate-hero-3x2-640.webp', tag: 'On request' },

@@ -80,25 +80,21 @@
     const link = el.closest('[data-next-wrap]')?.querySelector('[data-next-link]');
     if (link) link.href = waLink(msg(next));
   });
-  // ----- Willkamaru: cortina. La foto queda fija y la sección se apaga mientras la siguiente la cubre -----
-  const panel = document.querySelector('[data-curtain]');
-  if (panel) {
-    const next = panel.nextElementSibling;
+  // ----- Video de Willkamaru: se reproduce en silencio cuando está a la vista -----
+  document.querySelectorAll('video[data-autoplay]').forEach((video) => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let ticking = false;
-    const setTop = () => panel.style.setProperty('--curtain-top', Math.min(0, window.innerHeight - panel.offsetHeight) + 'px');
-    const update = () => {
-      ticking = false;
-      if (!next || reduce) return;
-      const top = next.getBoundingClientRect().top;
-      const p = Math.min(1, Math.max(0, (window.innerHeight - top) / window.innerHeight));
-      panel.style.setProperty('--fade', p.toFixed(3));
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    setTop(); update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => { setTop(); onScroll(); });
-  }
+    const btn = video.parentElement.querySelector('[data-sound]');
+    if (btn) btn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted) video.play().catch(() => {});
+      btn.setAttribute('aria-pressed', String(!video.muted));
+      btn.textContent = video.muted ? btn.dataset.off : btn.dataset.on;
+    });
+    if (reduce || !('IntersectionObserver' in window)) { video.controls = true; return; }
+    new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) video.play().catch(() => {}); else video.pause(); });
+    }, { threshold: 0.35 }).observe(video);
+  });
 
   // ----- Tarjetas de caminatas: pequeño movimiento al tocarlas en el móvil -----
   document.querySelectorAll('.place-card').forEach((card) => {

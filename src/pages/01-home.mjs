@@ -19,7 +19,9 @@ const T = {
       'En el programa Hampeq, Willkamaru compartirá con nosotros su experiencia y sus prácticas para que conectemos con la sabiduría y las tradiciones andinas. A través de historias, conceptos, rituales y ofrendas, caminaremos hacia la sanación interior, conectando con quienes nos dan nuestros dones y talentos: nuestros ancestros y las fuerzas de la naturaleza que nos sostienen.',
     ],
     aboutBtn: 'Conoce a Willkamaru',
-    photoAlt: 'Willkamaru Huallpa con su poncho ceremonial junto a muros incas',
+    videoAlt: 'Willkamaru Huallpa tocando su tambor ceremonial',
+    soundOn: 'Activar sonido',
+    soundOff: 'Silenciar',
     walksEyebrow: 'Medicina sagrada Wachuma',
     walksTitle: 'Caminatas con Wachuma',
     walksIntro: 'Caminamos con el abuelo Wachuma hacia lugares sagrados del Cusco, donde las Wak’as y los Apus nos acompañan en el camino interior.',
@@ -70,7 +72,9 @@ const T = {
       'In the Hampeq program, Willkamaru will share his experience and his practices with us so that we can connect with Andean wisdom and traditions. Through stories, teachings, rituals and offerings, we will walk toward inner healing, connecting with those who give us our gifts and talents: our ancestors and the forces of nature that sustain us.',
     ],
     aboutBtn: 'Meet Willkamaru',
-    photoAlt: 'Willkamaru Huallpa in his ceremonial poncho beside Inca stone walls',
+    videoAlt: 'Willkamaru Huallpa playing his ceremonial drum',
+    soundOn: 'Turn sound on',
+    soundOff: 'Mute',
     walksEyebrow: 'Sacred medicine Wachuma',
     walksTitle: 'Walks with Wachuma',
     walksIntro: 'We walk with grandfather Wachuma to sacred places around Cusco, where the Wak’as and the Apus accompany us on the inner path.',
@@ -126,23 +130,25 @@ const build = (lang) => {
   </div>
 </section>
 
-<section class="curtain-panel" data-curtain aria-labelledby="sobre-willkamaru">
-  <picture class="curtain-bg">
-    <source media="(max-width: 700px)" srcset="/assets/img/willkamaru-killa-640.webp">
-    <img src="/assets/img/willkamaru-killa-1200.webp" alt="${c.photoAlt}" loading="lazy" decoding="async" width="1200" height="800">
-  </picture>
-  <div class="wrap curtain-content">
-    <div class="curtain-text">
+<section class="section about-video" aria-labelledby="sobre-willkamaru">
+  <div class="wrap split wide-left">
+    <div class="reveal">
       <p class="eyebrow">${c.aboutEyebrow}</p>
       <h2 id="sobre-willkamaru">${c.aboutTitle}</h2>
       ${divider()}
       ${c.about.map((p) => `<p>${p}</p>`).join('')}
-      <div class="actions"><a class="btn btn-light" href="${url(lang, 'willkamaru')}">${c.aboutBtn}</a></div>
+      <div class="actions"><a class="btn btn-ghost" href="${url(lang, 'willkamaru')}">${c.aboutBtn}</a></div>
     </div>
+    <figure class="video-frame reveal">
+      <video data-autoplay muted loop playsinline preload="none" poster="/assets/img/willkamaru-video-poster.webp" aria-label="${c.videoAlt}">
+        <source src="/assets/video/willkamaru.mp4" type="video/mp4">
+      </video>
+      <button class="sound-toggle" type="button" data-sound data-on="${c.soundOff}" data-off="${c.soundOn}" aria-pressed="false">${c.soundOn}</button>
+    </figure>
   </div>
 </section>
 
-<section class="section curtain-next">
+<section class="section section-alt">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">${c.walksEyebrow}</p>
@@ -155,7 +161,7 @@ const build = (lang) => {
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">${c.medEyebrow}</p>
