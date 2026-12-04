@@ -84,7 +84,7 @@ const P = {
 
 const PHOTOS = {
   huchuy: { src: '/assets/img/huchuy-qosqo-1400.webp', pos: '50% 50%' },
-  killarumiyoq: { src: '/assets/img/killarumiyoq-720.webp', pos: '50% 40%' },
+  killarumiyoq: { src: '/assets/img/killarumiyoq-arco-720.webp', pos: '50% 40%' },
   kinsa: { src: '/assets/img/kinsa-ccocha.webp', pos: '50% 55%' },
   ausangate: { src: '/assets/img/ausangate-hero-3x2-1024.webp', pos: '50% 35%' },
 };

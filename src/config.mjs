@@ -6,15 +6,14 @@ export const site = {
 
   // Número de WhatsApp con código de país, solo dígitos (ej. Perú: 51 + 9 dígitos).
   // Mientras esté vacío, los botones abren WhatsApp sin destinatario.
-  whatsapp: '',
+  whatsapp: '51997196756',
 
   // Déjalos vacíos para que no aparezcan.
   email: '',
   instagram: '', // ej. 'https://instagram.com/chawpinhampy'
   facebook: '',
 
-  tienda: 'https://tienda.chawpinhampy.com',
-  aula: 'https://aula.chawpinhampy.com',
+  // Segunda etapa: tienda.chawpinhampy.com y aula.chawpinhampy.com (aún sin enlaces en el sitio).
 };
 
 // Rutas de cada página en cada idioma.

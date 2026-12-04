@@ -406,3 +406,5 @@ ul.clean li::marker { color: var(--oro); }
   .place-card, .place-card .bg img, .place-card .body { transition: none; }
   .place-card:hover, .place-card.touch { transform: none; }
 }
+.frame.portrait { aspect-ratio: 4 / 5; max-width: 480px; margin: 0 auto; width: 100%; }
+.frame.portrait img { object-position: 50% 25%; }

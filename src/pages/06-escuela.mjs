@@ -67,9 +67,6 @@ const T = {
     workshopsMsg: 'Hola, quiero información sobre los talleres de la escuela.',
     principlesEyebrow: 'Los códigos del Tawantinsuyu',
     principlesTitle: 'Los principios que guían la enseñanza',
-    aulaTitle: 'Aula en línea',
-    aula: 'Si ya estás inscrito, entra al aula para ver tus clases en vivo, las grabaciones y los materiales.',
-    aulaBtn: 'Entrar al aula',
   },
   en: {
     title: 'Inca Paqo School',
@@ -114,9 +111,6 @@ const T = {
     workshopsMsg: 'Hello, I would like information about the school workshops.',
     principlesEyebrow: 'The codes of the Tawantinsuyu',
     principlesTitle: 'The principles that guide the teachings',
-    aulaTitle: 'Online classroom',
-    aula: 'If you are already enrolled, enter the classroom to see your live classes, recordings and materials.',
-    aulaBtn: 'Enter the classroom',
   },
 };
 
@@ -171,18 +165,12 @@ ${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumb
 </section>
 
 <section class="section section-alt">
-  <div class="wrap split">
+  <div class="wrap narrow">
     <div class="reveal">
       <h2>${c.workshopsTitle}</h2>
       ${divider()}
       <ul class="clean">${c.workshops.map((w) => `<li>${w}</li>`).join('')}</ul>
       <div class="actions">${waButton(c.workshopsBtn, c.workshopsMsg)}</div>
-    </div>
-    <div class="card reveal" style="text-align:center">
-      ${chakana('chakana big')}
-      <h3>${c.aulaTitle}</h3>
-      <p>${c.aula}</p>
-      <div class="actions" style="justify-content:center"><a class="btn btn-primary" href="${site.aula}">${c.aulaBtn}</a></div>
     </div>
   </div>
 </section>`,

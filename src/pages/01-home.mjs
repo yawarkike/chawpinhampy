@@ -1,4 +1,4 @@
-import { url, wa, site, ausangatePicture, waButton, divider, chakana, placeCards, shopIcon } from '../components.mjs';
+import { url, wa, site, ausangatePicture, waButton, divider, chakana, placeCards } from '../components.mjs';
 import { services } from '../services.mjs';
 
 const T = {
@@ -46,12 +46,7 @@ const T = {
     schoolTitle: 'Escuela y Qarpay',
     school: 'Las iniciaciones están dirigidas a quienes sienten en lo profundo de su corazón el llamado ancestral a acercarse de forma responsable, comprometida y respetuosa a estos saberes mágicos y místicos; a quienes desean comenzar a caminar la senda iniciática, o simplemente conocer nuestras culturas andinas milenarias y sus prácticas.',
     schoolBtn: 'Conoce la escuela',
-    aulaBtn: 'Entrar al aula en línea',
-    shopEyebrow: 'Tienda',
-    shopTitle: 'Instrumentos y tejidos de los Andes',
-    shopIntro: 'Chumpi Khuyas, Illas, textiles y bolsos hechos por manos andinas.',
-    shopCats: [['Chumpi Khuyas', 'Piedras sagradas para la sanación.'], ['Ponchos y textiles', 'Tejidos de comunidades del Cusco.'], ['Bolsos', 'Hechos a mano con diseños de pallay.'], ['Misha e Illas', 'Instrumentos del Paqo.']],
-    shopBtn: 'Ir a la tienda',
+    schoolAlt: 'Willkamaru Huallpa con su poncho y chullo ceremonial, sentado junto a su mesada',
     ctaTitle: 'Da el primer paso',
     cta: 'Escríbenos por WhatsApp y cuéntanos qué buscas. Te responderemos con calma y te ayudaremos a encontrar la medicina que necesitas en este momento.',
   },
@@ -99,12 +94,7 @@ const T = {
     schoolTitle: 'School and Qarpay',
     school: 'The initiations are for those who feel, deep in their hearts, the ancestral call to approach this magical and mystical knowledge in a responsible, committed and respectful way; for those who wish to begin walking the path of initiation, or simply to get to know our ancient Andean cultures and their practices.',
     schoolBtn: 'Explore the school',
-    aulaBtn: 'Enter the online classroom',
-    shopEyebrow: 'Shop',
-    shopTitle: 'Instruments and textiles from the Andes',
-    shopIntro: 'Chumpi Khuyas, Illas, textiles and bags made by Andean hands.',
-    shopCats: [['Chumpi Khuyas', 'Sacred stones for healing.'], ['Ponchos and textiles', 'Weavings from communities around Cusco.'], ['Bags', 'Handmade with pallay designs.'], ['Misha and Illas', 'Instruments of the Paqo.']],
-    shopBtn: 'Visit the shop',
+    schoolAlt: 'Willkamaru Huallpa in his ceremonial poncho and chullo, seated by his offering cloth',
     ctaTitle: 'Take the first step',
     cta: 'Message us on WhatsApp and tell us what you are looking for. We will answer calmly and help you find the medicine you need right now.',
   },
@@ -197,7 +187,7 @@ const build = (lang) => {
 
 <section class="section">
   <div class="wrap split">
-    <div class="frame reveal"><img src="/assets/img/ausangate-hero-3x2-1024.webp" alt="" decoding="async" width="1024" height="683"></div>
+    <div class="frame portrait reveal"><img src="/assets/img/willkamaru-poncho-800.webp" alt="${c.schoolAlt}" loading="lazy" decoding="async" width="1024" height="683"></div>
     <div class="reveal">
       <p class="eyebrow">${c.schoolEyebrow}</p>
       <h2>${c.schoolTitle}</h2>
@@ -205,23 +195,8 @@ const build = (lang) => {
       <p>${c.school}</p>
       <div class="actions">
         <a class="btn btn-primary" href="${url(lang, 'escuela')}">${c.schoolBtn}</a>
-        <a class="btn btn-ghost" href="${site.aula}">${c.aulaBtn}</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">${c.shopEyebrow}</p>
-      <h2>${c.shopTitle}</h2>
-      <p>${c.shopIntro}</p>
-    </div>
-    <div class="grid grid-4">
-      ${c.shopCats.map(([n, d]) => `<a class="card shop-card reveal" href="${site.tienda}">${shopIcon}<h3>${n}</h3><p class="muted">${d}</p></a>`).join('')}
-    </div>
-    <div class="actions"><a class="btn btn-primary" href="${site.tienda}">${c.shopBtn}</a></div>
   </div>
 </section>
 

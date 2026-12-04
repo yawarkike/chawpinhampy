@@ -6,7 +6,6 @@ const ui = {
       ['home', 'Inicio'], ['willkamaru', 'Willkamaru'], ['wachuma', 'Wachuma'],
       ['caminatas', 'Caminatas'], ['medicina', 'Inka Medicina'], ['escuela', 'Escuela'],
     ],
-    tienda: 'Tienda',
     book: 'Reservar por WhatsApp',
     bookShort: 'Reservar',
     hello: 'Hola, quiero información sobre Chawpin Hampy.',
@@ -19,7 +18,6 @@ const ui = {
     explore: 'Explora',
     contact: 'Contacto',
     location: 'Cusco, Perú',
-    aula: 'Aula en línea',
     rights: 'Todos los derechos reservados.',
     waFloat: 'Escríbenos por WhatsApp',
   },
@@ -28,7 +26,6 @@ const ui = {
       ['home', 'Home'], ['willkamaru', 'Willkamaru'], ['wachuma', 'Wachuma'],
       ['caminatas', 'Walks'], ['medicina', 'Inka Medicine'], ['escuela', 'School'],
     ],
-    tienda: 'Shop',
     book: 'Book on WhatsApp',
     bookShort: 'Book',
     hello: 'Hello, I would like information about Chawpin Hampy.',
@@ -41,7 +38,6 @@ const ui = {
     explore: 'Explore',
     contact: 'Contact',
     location: 'Cusco, Peru',
-    aula: 'Online classroom',
     rights: 'All rights reserved.',
     waFloat: 'Message us on WhatsApp',
   },
@@ -64,7 +60,7 @@ export function page({ lang, key, title, description, body, bodyClass = '' }) {
   const fullTitle = key === 'home' ? `${site.name} · ${title}` : `${title} · ${site.name}`;
   const navItems = u.nav.map(([k, label]) =>
     `<li><a href="${url(lang, k)}"${k === key || (key !== 'home' && k !== 'home' && routes[key][lang].startsWith(routes[k][lang])) ? ' aria-current="page"' : ''}>${label}</a></li>`
-  ).join('') + `<li><a href="${site.tienda}">${u.tienda}</a></li>`;
+  ).join('');
 
   const social = [
     site.instagram && `<a href="${site.instagram}" rel="noopener">Instagram</a>`,
@@ -125,8 +121,6 @@ ${body}
       <h2 class="footer-h">${u.explore}</h2>
       <ul class="footer-links">
         ${u.nav.slice(1).map(([k, label]) => `<li><a href="${url(lang, k)}">${label}</a></li>`).join('')}
-        <li><a href="${site.tienda}">${u.tienda}</a></li>
-        <li><a href="${site.aula}">${u.aula}</a></li>
       </ul>
     </div>
     <div>
