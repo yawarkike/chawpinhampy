@@ -1,7 +1,5 @@
 import { url, pageHero, waButton, divider, chakana } from '../components.mjs';
 
-const masters = ['don Cicilio Huallpa', 'Florentino Solís', 'Alberto Huallpa', 'Eusebia Ccacasto', 'Leoncia Apaza'];
-
 const T = {
   es: {
     title: 'Willkamaru Huallpa',
@@ -32,13 +30,12 @@ const T = {
     ],
     signature: 'Willkamaru Huallpa',
     sigLine: 'Tradición Watay Puncho · Cusco, Perú',
-    mastersTitle: 'Maestros que le confiaron este legado',
-    mastersNote: 'y muchos otros curanderos respetados de su familia.',
     ctaTitle: 'Camina con Willkamaru',
     cta: 'Escríbele para una lectura de coca, una ceremonia o para conocer las iniciaciones.',
     ctaWa: 'Escribir por WhatsApp',
     ctaMsg: 'Hola Willkamaru, quiero información para trabajar contigo.',
     ctaSchool: 'Ver la escuela',
+    walksBtn: 'Conoce las caminatas',
     altHero: 'Willkamaru Huallpa con su poncho ceremonial en Killarumiyoq',
     altDespacho: 'Willkamaru Huallpa preparando un despacho, una ofrenda a la Pachamama',
     altHermano: 'Willkamaru Huallpa sonriendo junto a una laguna de altura',
@@ -72,13 +69,12 @@ const T = {
     ],
     signature: 'Willkamaru Huallpa',
     sigLine: 'Watay Puncho tradition · Cusco, Peru',
-    mastersTitle: 'Masters who entrusted him with this legacy',
-    mastersNote: 'and many other respected healers of his family.',
     ctaTitle: 'Walk with Willkamaru',
     cta: 'Write to him for a coca reading, a ceremony, or to learn about the initiations.',
     ctaWa: 'Message on WhatsApp',
     ctaMsg: 'Hello Willkamaru, I would like information about working with you.',
     ctaSchool: 'See the school',
+    walksBtn: 'Explore the walks',
     altHero: 'Willkamaru Huallpa in his ceremonial poncho at Killarumiyoq',
     altDespacho: 'Willkamaru Huallpa preparing a despacho, an offering to Pachamama',
     altHermano: 'Willkamaru Huallpa smiling beside a high mountain lagoon',
@@ -92,7 +88,7 @@ const build = (lang) => {
     title: c.title,
     description: c.description,
     body: `
-${pageHero({ title: 'Willkamaru Huallpa', intro: c.intro, crumbs: c.crumbs, alt: c.altHero, image: { src: '/assets/img/wk-hero-1200.webp', pos: '55% 35%' } })}
+${pageHero({ title: 'Willkamaru Huallpa', intro: c.intro, crumbs: c.crumbs, alt: c.altHero, image: { src: '/assets/img/wk-hero-1200.webp', pos: '55% 35%' }, actions: `<a class="btn btn-primary" href="${url(lang, 'caminatas')}">${c.walksBtn}</a>` })}
 
 <section class="section">
   <div class="wrap split wide-left">
@@ -133,14 +129,6 @@ ${pageHero({ title: 'Willkamaru Huallpa', intro: c.intro, crumbs: c.crumbs, alt:
       <p class="signature">${c.signature}</p>
       <p class="muted">${c.sigLine}</p>
     </div>
-  </div>
-</section>
-
-<section class="section-tight section-alt">
-  <div class="wrap narrow reveal">
-    <h3>${c.mastersTitle}</h3>
-    <ul class="masters">${masters.map((m) => `<li>${m}</li>`).join('')}</ul>
-    <p class="muted" style="margin-top:1rem">${c.mastersNote}</p>
   </div>
 </section>
 

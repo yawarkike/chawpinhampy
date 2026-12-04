@@ -13,14 +13,15 @@ export const ausangatePicture = (alt, { eager = false, crop = '16x9' } = {}) => 
 export const waButton = (label, text, cls = 'btn-laguna') =>
   `<a class="btn ${cls}" href="${wa(text)}">${waIconSvg}${label}</a>`;
 
-export const pageHero = ({ eyebrow, title, intro, crumbs = [], photo = false, variant = 'plain', alt = '', image = null }) => `
+export const pageHero = ({ eyebrow, title, intro, crumbs = [], photo = false, variant = 'plain', alt = '', image = null, actions = '' }) => `
 <section class="page-hero ${photo || image ? '' : variant}${image ? ' zoom-out' : ''}">
   ${image ? `<picture><img src="${image.src}" alt="${alt}" fetchpriority="high" decoding="async" style="object-position:${image.pos || '50% 50%'}"></picture>` : photo ? ausangatePicture(alt, { eager: true, crop: '3x2' }) : ''}
   <div class="wrap">
     ${crumbs.length ? `<p class="breadcrumb">${crumbs.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' / ')}</p>` : ''}
     ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
     <h1>${title}</h1>
-    ${intro ? `<p>${intro}</p>` : ''}
+    ${intro ? `<p class="hero-intro">${intro}</p>` : ''}
+    ${actions ? `<div class="actions">${actions}</div>` : ''}
   </div>
 </section>`;
 

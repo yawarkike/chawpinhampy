@@ -419,3 +419,4 @@ ul.clean li::marker { color: var(--oro); }
 .page-hero.zoom-out { min-height: min(82vh, 760px); display: grid; align-items: end; }
 .page-hero.zoom-out::after { background: linear-gradient(90deg, rgba(20,30,34,.7) 0%, rgba(20,30,34,.25) 50%, rgba(20,30,34,0) 75%), linear-gradient(180deg, rgba(20,30,34,0) 45%, rgba(20,30,34,.75) 100%); }
 @media (max-width: 700px) { .page-hero.zoom-out::after { background: linear-gradient(180deg, rgba(20,30,34,.1) 30%, rgba(20,30,34,.85) 100%); } }
+.page-hero.zoom-out .hero-intro { color: #F3E3C2; }
