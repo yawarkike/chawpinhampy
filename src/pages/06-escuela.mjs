@@ -28,6 +28,7 @@ const T = {
     title: 'Escuela Inca Paqo',
     description: 'Inca Paqo Training School: Qarpay, iniciaciones de las Wak’as, Chumpi Khuyas, talleres y los principios del Tawantinsuyu con Willkamaru Huallpa.',
     eyebrow: 'Inca Paqo Training School',
+    heroAlt: 'Siete Chumpi Khuyas, piedras sagradas talladas, sobre una manta andina',
     intro: 'Iniciaciones y enseñanzas del linaje Huallpa para quienes sienten el llamado de la sabiduría andina.',
     crumbs: [['/', 'Inicio']],
     qarpayTitle: 'Qarpay: las iniciaciones',
@@ -44,6 +45,7 @@ const T = {
     qarpayBtn: 'Preguntar por el Qarpay',
     qarpayMsg: 'Hola, quiero información sobre el Qarpay y las iniciaciones.',
     khuyaEyebrow: 'Instrumentos del Paqo',
+    khuyaAlt: 'Siete Chumpi Khuyas sobre una faja tejida andina',
     khuyaTitle: 'Chumpi Khuya Rumis de Hiwaya',
     khuya: [
       'Las Chumpi Khuyas son piedras sagradas de los Andes que forman parte de los instrumentos del sanador y la sanadora (Paqo); las utilizamos para canalizar la fuerza vital. Con ellas limpiamos (pichay) y abrimos los puntos energéticos (ñawi kichay) y extraemos las energías pesadas (hucha); luego hacemos el Away, T’ikachiy, Saminchay y Wisq’ayapuy.',
@@ -72,6 +74,7 @@ const T = {
     title: 'Inca Paqo School',
     description: 'Inca Paqo Training School: Qarpay, initiations of the Wak’as, Chumpi Khuyas, workshops and the principles of the Tawantinsuyu with Willkamaru Huallpa.',
     eyebrow: 'Inca Paqo Training School',
+    heroAlt: 'Seven Chumpi Khuyas, carved sacred stones, on an Andean cloth',
     intro: 'Initiations and teachings of the Huallpa lineage for those who feel the call of Andean wisdom.',
     crumbs: [['/en/', 'Home']],
     qarpayTitle: 'Qarpay: the initiations',
@@ -88,6 +91,7 @@ const T = {
     qarpayBtn: 'Ask about Qarpay',
     qarpayMsg: 'Hello, I would like information about Qarpay and the initiations.',
     khuyaEyebrow: 'Instruments of the Paqo',
+    khuyaAlt: 'Seven Chumpi Khuyas laid on a woven Andean sash',
     khuyaTitle: 'Chumpi Khuya Rumis of Hiwaya',
     khuya: [
       'Chumpi Khuyas are sacred stones of the Andes and part of the healer’s (Paqo’s) instruments; we use them to channel life force. With them we cleanse (pichay), open the energy points (ñawi kichay) and draw out heavy energies (hucha); then we perform Away, T’ikachiy, Saminchay and Wisq’ayapuy.',
@@ -120,7 +124,7 @@ const build = (lang) => {
     title: c.title,
     description: c.description,
     body: `
-${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumbs, photo: true })}
+${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumbs, alt: c.heroAlt, image: { src: '/assets/img/escuela-chumpis-1376.webp', pos: '50% 50%' } })}
 
 <section class="section">
   <div class="wrap split">
@@ -151,7 +155,8 @@ ${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumb
 </section>
 
 <section class="section">
-  <div class="wrap narrow">
+  <div class="wrap split wide-left khuya-split">
+    <div>
     <div class="reveal">
       <p class="eyebrow">${c.khuyaEyebrow}</p>
       <h2>${c.khuyaTitle}</h2>
@@ -161,6 +166,8 @@ ${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumb
     <div class="accordion reveal" style="margin-top:2rem">
       ${c.khuyaFaq.map(([q, a]) => `<details><summary>${q}</summary><div class="panel"><p>${a}</p></div></details>`).join('')}
     </div>
+    </div>
+    <figure class="frame tall zoom-out reveal"><img src="/assets/img/chumpi-tejido-672.webp" alt="${c.khuyaAlt}" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 

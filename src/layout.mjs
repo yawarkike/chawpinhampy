@@ -96,14 +96,13 @@ export function page({ lang, key, title, description, body, bodyClass = '' }) {
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="${url(lang, 'home')}">${chakana('brand-mark')}<span>Chawpin Hampy</span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" data-open="${u.menu}" data-close="${u.close}"><span class="bars" aria-hidden="true"></span><span class="label">${u.menu}</span></button>
     <nav id="nav" class="site-nav" aria-label="${u.menu}">
       <ul>${navItems}</ul>
-      <div class="nav-actions">
-        <a class="btn btn-sm btn-primary" href="${wa(u.hello)}">${u.book}</a>
-        <a class="lang" href="${routes[key][other]}" hreflang="${other}" lang="${other}" title="${u.other}">${u.otherCode}</a>
-      </div>
     </nav>
+    <div class="header-actions">
+      <a class="lang" href="${routes[key][other]}" hreflang="${other}" lang="${other}" title="${u.other}">${u.otherCode}</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav" data-open="${u.menu}" data-close="${u.close}"><span class="bars" aria-hidden="true"></span><span class="label">${u.menu}</span></button>
+    </div>
   </div>
 </header>
 <main id="main">

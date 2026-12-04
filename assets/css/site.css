@@ -426,3 +426,13 @@ ul.clean li::marker { color: var(--oro); }
   .page-hero.text-right::after { background: linear-gradient(270deg, rgba(20,30,34,.8) 0%, rgba(20,30,34,.45) 45%, rgba(20,30,34,0) 70%), linear-gradient(180deg, rgba(20,30,34,0) 55%, rgba(20,30,34,.6) 100%); }
 }
 @media (max-width: 700px) { .page-hero.text-right img { object-position: 22% 25% !important; } }
+
+/* Cabecera: idioma siempre visible, también en el móvil */
+.header-actions { display: flex; align-items: center; gap: 1rem; flex: none; }
+@media (min-width: 1081px) { .header-actions { order: 3; } .site-nav { order: 2; margin-left: auto; } .header-inner { gap: 1.6rem; } }
+@media (max-width: 1080px) { .header-actions { gap: .9rem; } }
+
+/* Foto vertical alta (Chumpi Khuyas) */
+.frame.tall { aspect-ratio: 1 / 2; max-width: 340px; width: 100%; margin: 0 auto; }
+.khuya-split { align-items: start; }
+@media (max-width: 899px) { .frame.tall { aspect-ratio: 3 / 4; max-width: 420px; } .frame.tall img { object-position: 50% 20%; } }
