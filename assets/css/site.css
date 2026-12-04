@@ -408,3 +408,14 @@ ul.clean li::marker { color: var(--oro); }
 }
 .frame.portrait { aspect-ratio: 4 / 5; max-width: 480px; margin: 0 auto; width: 100%; }
 .frame.portrait img { object-position: 50% 25%; }
+
+/* ---------- Zoom out en fotos: la foto empieza un poco ampliada y se aleja al pasar el cursor o el dedo ---------- */
+.zoom-out { overflow: hidden; }
+.zoom-out img { transform: scale(1.12); transition: transform 1.2s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+@media (hover: hover) { .zoom-out:hover img { transform: scale(1); } }
+.zoom-out.touch img { transform: scale(1); }
+.page-hero.zoom-out img { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .zoom-out img, .page-hero.zoom-out img { transform: none; transition: none; } }
+.page-hero.zoom-out { min-height: min(82vh, 760px); display: grid; align-items: end; }
+.page-hero.zoom-out::after { background: linear-gradient(90deg, rgba(20,30,34,.7) 0%, rgba(20,30,34,.25) 50%, rgba(20,30,34,0) 75%), linear-gradient(180deg, rgba(20,30,34,0) 45%, rgba(20,30,34,.75) 100%); }
+@media (max-width: 700px) { .page-hero.zoom-out::after { background: linear-gradient(180deg, rgba(20,30,34,.1) 30%, rgba(20,30,34,.85) 100%); } }

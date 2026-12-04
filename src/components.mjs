@@ -13,9 +13,9 @@ export const ausangatePicture = (alt, { eager = false, crop = '16x9' } = {}) => 
 export const waButton = (label, text, cls = 'btn-laguna') =>
   `<a class="btn ${cls}" href="${wa(text)}">${waIconSvg}${label}</a>`;
 
-export const pageHero = ({ eyebrow, title, intro, crumbs = [], photo = false, variant = 'plain', alt = '' }) => `
-<section class="page-hero ${photo ? '' : variant}">
-  ${photo ? ausangatePicture(alt, { eager: true, crop: '3x2' }) : ''}
+export const pageHero = ({ eyebrow, title, intro, crumbs = [], photo = false, variant = 'plain', alt = '', image = null }) => `
+<section class="page-hero ${photo || image ? '' : variant}${image ? ' zoom-out' : ''}">
+  ${image ? `<picture><img src="${image.src}" alt="${alt}" fetchpriority="high" decoding="async" style="object-position:${image.pos || '50% 50%'}"></picture>` : photo ? ausangatePicture(alt, { eager: true, crop: '3x2' }) : ''}
   <div class="wrap">
     ${crumbs.length ? `<p class="breadcrumb">${crumbs.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' / ')}</p>` : ''}
     ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}

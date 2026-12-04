@@ -39,12 +39,14 @@ const T = {
     ctaWa: 'Escribir por WhatsApp',
     ctaMsg: 'Hola Willkamaru, quiero información para trabajar contigo.',
     ctaSchool: 'Ver la escuela',
-    portrait: 'Hablo con la tierra, el cielo, los animales y las montañas.',
+    altHero: 'Willkamaru Huallpa con su poncho ceremonial en Killarumiyoq',
+    altDespacho: 'Willkamaru Huallpa preparando un despacho, una ofrenda a la Pachamama',
+    altHermano: 'Willkamaru Huallpa sonriendo junto a una laguna de altura',
+    altRayo: 'Willkamaru Huallpa de espaldas, alzando su vara ceremonial hacia los Apus',
   },
   en: {
     title: 'Willkamaru Huallpa',
     description: 'Willkamaru Huallpa, Wak’a Kamayuq and Altomisayuq from Cusco, guardian of the ancient Andean oracles and of the Huallpa lineage.',
-    eyebrow: 'Wak’a Kamayuq · Cusco, Peru',
     intro: 'Guardian of the ancient Andean oracles and voice of the Wak’as.',
     crumbs: [['/en/', 'Home']],
     who: [
@@ -77,7 +79,10 @@ const T = {
     ctaWa: 'Message on WhatsApp',
     ctaMsg: 'Hello Willkamaru, I would like information about working with you.',
     ctaSchool: 'See the school',
-    portrait: 'I speak with the earth, the sky, the animals and the mountains.',
+    altHero: 'Willkamaru Huallpa in his ceremonial poncho at Killarumiyoq',
+    altDespacho: 'Willkamaru Huallpa preparing a despacho, an offering to Pachamama',
+    altHermano: 'Willkamaru Huallpa smiling beside a high mountain lagoon',
+    altRayo: 'Willkamaru Huallpa seen from behind, raising his ceremonial staff toward the Apus',
   },
 };
 
@@ -87,7 +92,7 @@ const build = (lang) => {
     title: c.title,
     description: c.description,
     body: `
-${pageHero({ eyebrow: c.eyebrow, title: 'Willkamaru Huallpa', intro: c.intro, crumbs: c.crumbs, photo: true, alt: '' })}
+${pageHero({ title: 'Willkamaru Huallpa', intro: c.intro, crumbs: c.crumbs, alt: c.altHero, image: { src: '/assets/img/wk-hero-1200.webp', pos: '55% 35%' } })}
 
 <section class="section">
   <div class="wrap split wide-left">
@@ -95,27 +100,33 @@ ${pageHero({ eyebrow: c.eyebrow, title: 'Willkamaru Huallpa', intro: c.intro, cr
       ${divider()}
       ${c.who.map((p) => `<p class="lead">${p}</p>`).join('')}
     </div>
-    <figure class="frame reveal" style="margin:0;aspect-ratio:4/5"><img src="/assets/img/willkamaru-killa-1200.webp" alt="Willkamaru Huallpa" loading="lazy" decoding="async" style="object-position:52% 40%"></figure>
+    <figure class="frame portrait zoom-out reveal"><img src="/assets/img/wk-despacho-800.webp" alt="${c.altDespacho}" loading="lazy" decoding="async" style="object-position:50% 30%"></figure>
   </div>
 </section>
 
 <section class="section section-dark">
-  <div class="wrap narrow reveal">
+  <div class="wrap split">
+    <figure class="frame portrait zoom-out reveal"><img src="/assets/img/wk-hermano-800.webp" alt="${c.altHermano}" loading="lazy" decoding="async" style="object-position:50% 30%"></figure>
+    <div class="reveal">
     <p class="eyebrow">Wak’a Kamayuq</p>
     <h2>${c.guardianTitle}</h2>
     <blockquote class="quote">${c.guardianQuote}</blockquote>
     ${c.guardian.map((p) => `<p>${p}</p>`).join('')}
+    </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap narrow">
+  <div class="wrap split wide-left">
     <div class="reveal">
       <h2>${c.rayoTitle}</h2>
       ${divider()}
       ${c.rayo.map((p) => `<p>${p}</p>`).join('')}
     </div>
-    <div class="reveal" style="margin-top:3rem">
+    <figure class="frame portrait zoom-out reveal"><img src="/assets/img/wk-rayo-720.webp" alt="${c.altRayo}" loading="lazy" decoding="async" style="object-position:50% 35%"></figure>
+  </div>
+  <div class="wrap narrow">
+    <div class="reveal" style="margin-top:4rem">
       <h2>${c.linajeTitle}</h2>
       ${divider()}
       ${c.linaje.map((p) => `<p>${p}</p>`).join('')}

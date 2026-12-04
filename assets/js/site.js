@@ -96,9 +96,9 @@
     }, { threshold: 0.35 }).observe(video);
   });
 
-  // ----- Tarjetas de caminatas: pequeño movimiento al tocarlas en el móvil -----
-  document.querySelectorAll('.place-card').forEach((card) => {
+  // ----- Tarjetas y fotos con zoom out: el mismo efecto al tocarlas en el móvil -----
+  document.querySelectorAll('.place-card, .zoom-out').forEach((card) => {
     card.addEventListener('touchstart', () => card.classList.add('touch'), { passive: true });
-    ['touchend', 'touchcancel'].forEach((ev) => card.addEventListener(ev, () => setTimeout(() => card.classList.remove('touch'), 250), { passive: true }));
+    ['touchend', 'touchcancel'].forEach((ev) => card.addEventListener(ev, () => setTimeout(() => card.classList.remove('touch'), card.classList.contains('zoom-out') ? 1400 : 250), { passive: true }));
   });
 })();
