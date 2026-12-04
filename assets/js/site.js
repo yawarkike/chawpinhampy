@@ -101,4 +101,17 @@
     card.addEventListener('touchstart', () => card.classList.add('touch'), { passive: true });
     ['touchend', 'touchcancel'].forEach((ev) => card.addEventListener(ev, () => setTimeout(() => card.classList.remove('touch'), card.classList.contains('zoom-out') ? 1400 : 250), { passive: true }));
   });
+
+  // ----- Flecha para volver arriba -----
+  const toTop = document.querySelector('[data-to-top]');
+  if (toTop) {
+    const onScroll = () => toTop.classList.toggle('show', window.scrollY > 600);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
 })();

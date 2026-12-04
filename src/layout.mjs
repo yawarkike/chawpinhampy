@@ -20,6 +20,7 @@ const ui = {
     location: 'Cusco, Perú',
     rights: 'Todos los derechos reservados.',
     waFloat: 'Escríbenos por WhatsApp',
+    toTop: 'Volver arriba',
   },
   en: {
     nav: [
@@ -40,6 +41,7 @@ const ui = {
     location: 'Cusco, Peru',
     rights: 'All rights reserved.',
     waFloat: 'Message us on WhatsApp',
+    toTop: 'Back to top',
   },
 };
 
@@ -137,6 +139,7 @@ ${body}
     <p><a href="${routes[key][other]}" hreflang="${other}" lang="${other}">${u.other}</a></p>
   </div>
 </footer>
+<a class="to-top" href="#" data-to-top aria-label="${u.toTop}" title="${u.toTop}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <script src="/assets/js/site.js?v=${BUILD_ID}" defer></script>
 </body>
 </html>

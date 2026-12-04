@@ -436,3 +436,10 @@ ul.clean li::marker { color: var(--oro); }
 .frame.tall { aspect-ratio: 1 / 2; max-width: 340px; width: 100%; margin: 0 auto; }
 .khuya-split { align-items: start; }
 @media (max-width: 899px) { .frame.tall { aspect-ratio: 3 / 4; max-width: 420px; } .frame.tall img { object-position: 50% 20%; } }
+
+/* Flecha para volver arriba */
+.to-top { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--noche); color: var(--oro); border: 1.5px solid var(--oro); box-shadow: 0 6px 18px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .3s, visibility .3s, background .2s, color .2s; }
+.to-top svg { width: 22px; height: 22px; }
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--oro); color: var(--noche); }
+@media (max-width: 700px) { .to-top { right: 14px; bottom: 14px; width: 44px; height: 44px; } }
