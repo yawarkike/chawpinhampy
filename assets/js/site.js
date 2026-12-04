@@ -57,7 +57,7 @@
 
   const msg = (date) => lang === 'es'
     ? `Hola, quiero reservar la caminata a Huchuy Qosqo del ${fmtLong.format(date)}.`
-    : `Hello, I would like to book the Huchuy Qosqo walk on ${fmtLong.format(date)}.`;
+    : `Hello, I would like to book the Huchuy Qosqo hike on ${fmtLong.format(date)}.`;
 
   const isHoliday = (d) => (d.getMonth() === 0 && d.getDate() === 1) || (d.getMonth() === 11 && d.getDate() === 25);
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);

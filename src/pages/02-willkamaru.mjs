@@ -74,7 +74,7 @@ const T = {
     ctaWa: 'Message on WhatsApp',
     ctaMsg: 'Hello Willkamaru, I would like information about working with you.',
     ctaSchool: 'See the school',
-    walksBtn: 'Explore the walks',
+    walksBtn: 'Explore the hikes',
     altHero: 'Willkamaru Huallpa in his ceremonial poncho at Killarumiyoq',
     altDespacho: 'Willkamaru Huallpa preparing a despacho, an offering to Pachamama',
     altHermano: 'Willkamaru Huallpa smiling beside a high mountain lagoon',

@@ -48,7 +48,7 @@ export const placeCards = (lang) => `<div class="grid grid-4">${places[lang].map
       <span class="tag ${p.tagCls || ''}">${p.tag}</span>
       <h3>${p.name}</h3>
       <p class="meaning">${p.meaning}</p>
-      <span class="more">${lang === 'es' ? 'Ver caminata →' : 'See the walk →'}</span>
+      <span class="more">${lang === 'es' ? 'Ver caminata →' : 'See the hike →'}</span>
     </div>
   </a>`).join('')}
 </div>`;

@@ -25,3 +25,8 @@ RewriteRule (^|/)\.git(/|$) - [F,L]
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
 </IfModule>
+
+# Wachuma y Caminatas se unieron en una sola página (dic. 2026)
+RewriteRule ^wachuma/?$ /caminatas/ [L,R=301]
+RewriteRule ^en/wachuma/?$ /en/wachuma-hikes/ [L,R=301]
+RewriteRule ^en/walks/?(.*)$ /en/wachuma-hikes/$1 [L,R=301]

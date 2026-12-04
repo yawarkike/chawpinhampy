@@ -3,8 +3,8 @@ import { site, routes, url, wa } from './config.mjs';
 const ui = {
   es: {
     nav: [
-      ['home', 'Inicio'], ['willkamaru', 'Willkamaru'], ['wachuma', 'Wachuma'],
-      ['caminatas', 'Caminatas'], ['medicina', 'Inka Medicina'], ['escuela', 'Escuela'],
+      ['home', 'Inicio'], ['willkamaru', 'Willkamaru'],
+      ['caminatas', 'Caminatas con Wachuma'], ['medicina', 'Inka Medicina'], ['escuela', 'Escuela'],
     ],
     book: 'Reservar por WhatsApp',
     bookShort: 'Reservar',
@@ -23,8 +23,8 @@ const ui = {
   },
   en: {
     nav: [
-      ['home', 'Home'], ['willkamaru', 'Willkamaru'], ['wachuma', 'Wachuma'],
-      ['caminatas', 'Walks'], ['medicina', 'Inka Medicine'], ['escuela', 'School'],
+      ['home', 'Home'], ['willkamaru', 'Willkamaru'],
+      ['caminatas', 'Wachuma Hikes'], ['medicina', 'Inka Medicine'], ['escuela', 'School'],
     ],
     book: 'Book on WhatsApp',
     bookShort: 'Book',
@@ -138,7 +138,6 @@ ${body}
     <p><a href="${routes[key][other]}" hreflang="${other}" lang="${other}">${u.other}</a></p>
   </div>
 </footer>
-<a class="wa-float" href="${wa(u.hello)}" aria-label="${u.waFloat}">${waIcon}</a>
 <script src="/assets/js/site.js?v=${BUILD_ID}" defer></script>
 </body>
 </html>

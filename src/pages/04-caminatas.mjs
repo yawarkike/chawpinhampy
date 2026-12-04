@@ -1,3 +1,4 @@
+import { W } from '../wachuma.mjs';
 import { url, wa, pageHero, waButton, divider, chakana, placeCards, ausangatePicture } from '../components.mjs';
 
 // Textos de los lugares: borradores (propuesta) hasta tener los textos de Willkamaru.
@@ -16,7 +17,7 @@ const P = {
     },
     en: {
       name: 'Huchuy Qosqo', meaning: 'Little Cusco', art: 'art-huchuy',
-      intro: 'A Wachuma walk to an ancient Inca center overlooking the Sacred Valley.',
+      intro: 'A Wachuma hike to an ancient Inca center overlooking the Sacred Valley.',
       text: [
         'Huchuy Qosqo means “little Cusco”. It is an ancient Inca site high above the Sacred Valley, with terraces, stone walls and a wide view of the snow-capped Apus.',
         'We walk with grandfather Wachuma from early morning, in silence and in ceremony, letting the medicine and the mountain show us what we need to see. Willkamaru guides the way with songs, offerings and the reading of the coca leaves.',
@@ -37,7 +38,7 @@ const P = {
     },
     en: {
       name: 'Killarumiyoq', meaning: 'The stone of the moon', art: 'art-killa',
-      intro: 'A Wachuma walk to a stone sanctuary dedicated to Mama Killa.',
+      intro: 'A Wachuma hike to a stone sanctuary dedicated to Mama Killa.',
       text: [
         'Killarumiyoq means “where the stone of the moon is”. It is a sanctuary of carved rocks in the province of Anta, Cusco, linked to the feminine energy of Mama Killa, mother moon.',
         'It is a place to heal the feminine lineage, listen to our intuition and make peace with our cycles, accompanied by the Wachuma medicine.',
@@ -55,7 +56,7 @@ const P = {
     },
     en: {
       name: 'Kinsa Ccocha', meaning: 'The three lagoons', art: 'art-kinsa',
-      intro: 'A Wachuma walk to three high-altitude lagoons in the mountains of Cusco.',
+      intro: 'A Wachuma hike to three high-altitude lagoons in the mountains of Cusco.',
       text: [
         'Kinsa Ccocha means “three lagoons”. Their turquoise high-mountain waters are a place of cleansing and renewal.',
         'We walk with the medicine to the lagoons to make offerings to the water, let go of what weighs on us and begin to flow again.',
@@ -73,7 +74,7 @@ const P = {
     },
     en: {
       name: 'Ausangate', meaning: 'The great Apu of Cusco', photo: true,
-      intro: 'A Wachuma walk at the foot of the most revered Apu of the southern Andes.',
+      intro: 'A Wachuma hike at the foot of the most revered Apu of the southern Andes.',
       text: [
         'Apu Ausangate, at 6,384 meters, is the most sacred mountain of Cusco. Its snows feed turquoise lagoons and rivers that give life to the valleys, and every year thousands of pilgrims come to its slopes for the Qoyllur Rit’i festival.',
         'Walking with Wachuma before Ausangate is asking the Apu for permission, offering our gratitude and receiving its strength to return to our center.',
@@ -91,8 +92,11 @@ const PHOTOS = {
 
 const L = {
   es: {
-    home: 'Inicio', walks: 'Caminatas',
+    home: 'Inicio', walks: 'Caminatas con Wachuma',
     title: 'Caminatas con Wachuma',
+    placesTitle: 'Lugares sagrados',
+    heroAlt: 'Un cactus Wachuma en una ladera, frente a las montañas del Cusco al amanecer',
+    flowerAlt: 'Flores blancas de la Wachuma abiertas bajo el cielo azul',
     description: 'Caminatas con la medicina Wachuma a lugares sagrados del Cusco: Huchuy Qosqo, Killarumiyoq, Kinsa Ccocha y Ausangate.',
     eyebrow: 'Medicina sagrada Wachuma',
     intro: 'Caminamos con el abuelo Wachuma hacia lugares sagrados del Cusco, donde las Wak’as y los Apus nos acompañan en el camino interior.',
@@ -105,48 +109,95 @@ const L = {
     bookMsg: 'Hola, quiero reservar la caminata a Huchuy Qosqo.',
     book: 'Reservar por WhatsApp',
     otherPlaces: 'Killarumiyoq, Kinsa Ccocha o Ausangate',
-    wachumaLink: 'Lee sobre la medicina Wachuma, su preparación y contraindicaciones',
     when: 'Fechas', booking: 'Reserva', bookingVal: 'Solo por WhatsApp', onRequest: 'Bajo consulta', medicine: 'Medicina', group: 'Modalidad', groupVal: 'Grupal o privada',
     others: 'Otras caminatas',
+    aboutWachuma: 'Sobre la Wachuma',
     soon: 'Pronto añadiremos fotos, el itinerario del día, la duración y qué llevar.',
   },
   en: {
-    home: 'Home', walks: 'Walks',
-    title: 'Walks with Wachuma',
-    description: 'Walks with the Wachuma medicine to sacred places around Cusco: Huchuy Qosqo, Killarumiyoq, Kinsa Ccocha and Ausangate.',
+    home: 'Home', walks: 'Wachuma Hikes',
+    title: 'Wachuma Hikes',
+    placesTitle: 'Sacred places',
+    heroAlt: 'A Wachuma cactus on a hillside facing the mountains of Cusco at dawn',
+    flowerAlt: 'White Wachuma flowers open against a blue sky',
+    description: 'Hikes with the Wachuma medicine to sacred places around Cusco: Huchuy Qosqo, Killarumiyoq, Kinsa Ccocha and Ausangate.',
     eyebrow: 'Sacred medicine Wachuma',
     intro: 'We walk with grandfather Wachuma to sacred places around Cusco, where the Wak’as and the Apus accompany us on the inner path.',
     huchuyTitle: 'Huchuy Qosqo: first and third Friday of every month',
-    huchuyText: 'The walk to Huchuy Qosqo has fixed dates. Choose a date and book on WhatsApp.',
-    otherTitle: 'Group or private walks',
+    huchuyText: 'The hike to Huchuy Qosqo has fixed dates. Choose a date and book on WhatsApp.',
+    otherTitle: 'Group or private hikes',
     otherText: 'Killarumiyoq, Kinsa Ccocha and Ausangate are arranged on request, as a group or privately.',
-    ask: 'Ask about group or private walks',
-    askMsg: (n) => `Hello, I would like information about group or private walks to ${n}.`,
-    bookMsg: 'Hello, I would like to book the Huchuy Qosqo walk.',
+    ask: 'Ask about group or private hikes',
+    askMsg: (n) => `Hello, I would like information about group or private hikes to ${n}.`,
+    bookMsg: 'Hello, I would like to book the Huchuy Qosqo hike.',
     book: 'Book on WhatsApp',
     otherPlaces: 'Killarumiyoq, Kinsa Ccocha or Ausangate',
-    wachumaLink: 'Read about the Wachuma medicine, preparation and contraindications',
     when: 'Dates', booking: 'Booking', bookingVal: 'WhatsApp only', onRequest: 'On request', medicine: 'Medicine', group: 'Format', groupVal: 'Group or private',
-    others: 'Other walks',
+    others: 'Other hikes',
+    aboutWachuma: 'About Wachuma',
     soon: 'Photos, the day’s itinerary, duration and what to bring are coming soon.',
   },
 };
 
 const overview = (lang) => {
   const c = L[lang];
+  const w = W[lang];
   return {
     title: c.title,
     description: c.description,
     body: `
-${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: [[url(lang, 'home'), c.home]], photo: true })}
+${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: w.intro, crumbs: [[url(lang, 'home'), c.home]], alt: c.heroAlt, image: { src: '/assets/img/wachuma-paisaje-1376.webp', pos: '30% 50%' } })}
+
+<section class="section" id="wachuma">
+  <div class="wrap split wide-left">
+    <div class="reveal">
+      <h2>${w.whatTitle}</h2>
+      ${divider()}
+      ${w.what.map((p) => `<p>${p}</p>`).join('')}
+    </div>
+    <figure class="frame portrait zoom-out reveal"><img src="/assets/img/wachuma-flor-789.webp" alt="${c.flowerAlt}" loading="lazy" decoding="async" style="object-position:50% 35%"></figure>
+  </div>
+</section>
+
+<section class="section section-wachuma">
+  <div class="wrap narrow reveal">
+    ${chakana('chakana big')}
+    <blockquote class="quote" style="color:#F5F1E3">${w.quote}</blockquote>
+    ${w.guides.map((p) => `<p>${p}</p>`).join('')}
+  </div>
+</section>
 
 <section class="section">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2>${w.forTitle}</h2>
+      ${divider()}
+      <p class="lead">${w.forText}</p>
+      <p><strong>${w.bookNote}</strong></p>
+      <div class="actions">${waButton(w.ctaWa, w.ctaMsg)}</div>
+    </div>
+    <div class="notice reveal">
+      <h3>${w.careTitle}</h3>
+      <p>${w.care}</p>
+      <p><strong>${w.contraTitle}</strong></p>
+      <ul>${w.contra.map((x) => `<li>${x}</li>`).join('')}</ul>
+      <p class="muted" style="margin-top:1rem;margin-bottom:0">${w.contraNote}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="lugares">
   <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">${c.eyebrow}</p>
+      <h2>${c.placesTitle}</h2>
+      <p>${c.intro}</p>
+    </div>
     ${placeCards(lang)}
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section" id="fechas">
   <div class="wrap">
     <div class="section-head reveal">
       <h2>${c.huchuyTitle}</h2>
@@ -156,13 +207,12 @@ ${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: [[url(l
   </div>
 </section>
 
-<section class="section">
+<section class="section section-dark">
   <div class="wrap narrow center reveal">
     ${chakana('chakana big')}
     <h2>${c.otherTitle}</h2>
     <p>${c.otherText}</p>
     <div class="actions">${waButton(c.ask, c.askMsg(c.otherPlaces))}</div>
-    <p style="margin-top:2rem"><a href="${url(lang, 'wachuma')}">${c.wachumaLink} →</a></p>
   </div>
 </section>`,
   };
@@ -196,7 +246,7 @@ const placePage = (key) => (lang) => {
     <p class="muted">${c.soon}</p>
     <div class="actions">
       ${isHuchuy ? waButton(c.book, c.bookMsg) : waButton(c.ask, c.askMsg(p.name))}
-      <a class="btn btn-ghost" href="${url(lang, 'wachuma')}">Wachuma</a>
+      <a class="btn btn-ghost" href="${url(lang, 'caminatas')}#wachuma">${c.aboutWachuma}</a>
     </div>
   </div>
 </section>

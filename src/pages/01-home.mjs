@@ -52,12 +52,12 @@ const T = {
   },
   en: {
     title: 'The medicine of the center',
-    description: 'Chawpin Hampy: Andean healing with Willkamaru Huallpa, Wak’a Kamayuq from Cusco. Wachuma walks, Inka Medicine and the Inca Paqo Training School.',
+    description: 'Chawpin Hampy: Andean healing with Willkamaru Huallpa, Wak’a Kamayuq from Cusco. Wachuma hikes, Inka Medicine and the Inca Paqo Training School.',
     heroAlt: 'Ausangate mountain and its turquoise lagoon, in Cusco',
     eyebrow: 'Ancestral wisdom of the Andes',
     subtitle: 'The medicine of the center',
     intro: 'In Quechua, chawpi is the center and hampi is medicine. Chawpin Hampy is the medicine that brings us back into balance, guided by the ancestral wisdom of the Andes.',
-    btnWalks: 'Explore the walks',
+    btnWalks: 'Explore the hikes',
     btnWa: 'Message us on WhatsApp',
     aboutEyebrow: 'Willkamaru Huallpa',
     aboutTitle: 'The ancient wisdom of the Andes',
@@ -71,11 +71,11 @@ const T = {
     soundOn: 'Turn sound on',
     soundOff: 'Mute',
     walksEyebrow: 'Sacred medicine Wachuma',
-    walksTitle: 'Walks with Wachuma',
+    walksTitle: 'Wachuma Hikes',
     walksIntro: 'We walk with grandfather Wachuma to sacred places around Cusco, where the Wak’as and the Apus accompany us on the inner path.',
-    nextLabel: 'Next walk to Huchuy Qosqo:',
+    nextLabel: 'Next hike to Huchuy Qosqo:',
     nextBtn: 'Book this date',
-    walksBtn: 'See all walks',
+    walksBtn: 'See all hikes',
     medEyebrow: 'Inka Medicine',
     medTitle: 'Andean ceremonies and healing',
     medIntro: 'Readings, offerings, cleansings and soul retrieval, with techniques handed down by the Huallpa lineage.',
@@ -115,7 +115,6 @@ const build = (lang) => {
     <p class="intro">${c.intro}</p>
     <div class="actions">
       <a class="btn btn-primary" href="${url(lang, 'caminatas')}">${c.btnWalks}</a>
-      ${waButton(c.btnWa, '', 'btn-light')}
     </div>
   </div>
 </section>

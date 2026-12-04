@@ -1,6 +1,6 @@
-import { url, pageHero, waButton, divider, chakana, placeCards } from '../components.mjs';
+// Textos de la Wachuma (base de la página Caminatas con Wachuma).
 
-const T = {
+export const W = {
   es: {
     title: 'Medicina sagrada Wachuma',
     description: 'La Wachuma o San Pedro, planta maestra de los Andes. Qué es, para quién son las ceremonias, preparación y contraindicaciones.',
@@ -58,8 +58,8 @@ const T = {
     ],
     forTitle: 'Who are these ceremonies for?',
     forText: 'For people who wish to heal an inner process, whether emotional, physical, psychological or energetic. It is a great help for those who want to let go of an addiction or attachment, find their purpose, move through a block or a stuck period in their life, or simply get to know themselves better.',
-    careTitle: 'Before walking with the medicine',
-    care: 'Your wellbeing comes first. Before each walk we will ask you to fill in a short health questionnaire, and we will send you the preparation guidelines on WhatsApp.',
+    careTitle: 'Before hiking with the medicine',
+    care: 'Your wellbeing comes first. Before each hike we will ask you to fill in a short health questionnaire, and we will send you the preparation guidelines on WhatsApp.',
     contraTitle: 'Wachuma is not recommended if you:',
     contra: [
       'Take antidepressants or other psychiatric medication (for example SSRIs or MAOIs).',
@@ -77,59 +77,3 @@ const T = {
   },
 };
 
-const build = (lang) => {
-  const c = T[lang];
-  return {
-    title: c.title,
-    description: c.description,
-    body: `
-${pageHero({ eyebrow: c.eyebrow, title: c.h1, intro: c.intro, crumbs: c.crumbs, variant: 'green' })}
-
-<section class="section">
-  <div class="wrap narrow reveal">
-    <h2>${c.whatTitle}</h2>
-    ${divider()}
-    ${c.what.map((p) => `<p>${p}</p>`).join('')}
-  </div>
-</section>
-
-<section class="section section-wachuma">
-  <div class="wrap narrow reveal">
-    ${chakana('chakana big')}
-    <blockquote class="quote" style="color:#F5F1E3">${c.quote}</blockquote>
-    ${c.guides.map((p) => `<p>${p}</p>`).join('')}
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap split">
-    <div class="reveal">
-      <h2>${c.forTitle}</h2>
-      ${divider()}
-      <p class="lead">${c.forText}</p>
-      <p><strong>${c.bookNote}</strong></p>
-      <div class="actions">${waButton(c.ctaWa, c.ctaMsg)}</div>
-    </div>
-    <div class="notice reveal">
-      <h3>${c.careTitle}</h3>
-      <p>${c.care}</p>
-      <p><strong>${c.contraTitle}</strong></p>
-      <ul>${c.contra.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <p class="muted" style="margin-top:1rem;margin-bottom:0">${c.contraNote}</p>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2>${c.walksTitle}</h2>
-      <p>${c.walksIntro}</p>
-    </div>
-    ${placeCards(lang)}
-  </div>
-</section>`,
-  };
-};
-
-export default { key: 'wachuma', es: build('es'), en: build('en') };
