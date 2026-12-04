@@ -6,7 +6,7 @@ const T = {
     description: 'Willkamaru Huallpa, Wak’a Kamayuq y Altomisayuq del Cusco, guardián de los antiguos oráculos andinos y del linaje Huallpa.',
     eyebrow: 'Wak’a Kamayuq · Cusco, Perú',
     intro: 'Guardián de los antiguos oráculos andinos y voz de las Wak’as.',
-    crumbs: [['/', 'Inicio']],
+    crumbs: [],
     who: [
       'Desde las tierras altas del Cusco, Willkamaru Huallpa, Wak’a Kamayuq, también conocido como Altomisayuq, es un guardián devoto de los antiguos oráculos andinos. Lleva la profunda sabiduría del Tawantinsuyu y honra su llamado como voz de las Wak’as, los lugares sagrados y los espíritus de los Andes.',
       'Lleva con orgullo el título ancestral de Wak’a Kamayuq, que en otro tiempo ostentaron quienes tenían la responsabilidad sagrada de cuidar los oráculos andinos. Hoy continúa este legado y comparte las antiguas enseñanzas y ceremonias transmitidas por generaciones para proteger, sanar y guiar.',
@@ -45,7 +45,7 @@ const T = {
     title: 'Willkamaru Huallpa',
     description: 'Willkamaru Huallpa, Wak’a Kamayuq and Altomisayuq from Cusco, guardian of the ancient Andean oracles and of the Huallpa lineage.',
     intro: 'Guardian of the ancient Andean oracles and voice of the Wak’as.',
-    crumbs: [['/en/', 'Home']],
+    crumbs: [],
     who: [
       'From the highlands of Cusco, Willkamaru Huallpa, Wak’a Kamayuq, also known as Altomisayuq, is a devoted guardian of the ancient Andean oracles. He carries the deep wisdom of the Tawantinsuyu and honors his calling as the voice of the Wak’as, the sacred places and the spirits of the Andes.',
       'He proudly carries the ancestral title of Wak’a Kamayuq, once held by those entrusted with the sacred duty of caring for the Andean oracles. Today he continues this legacy, sharing the ancient teachings and ceremonies handed down through generations to protect, heal and guide.',

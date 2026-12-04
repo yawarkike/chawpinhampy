@@ -30,7 +30,7 @@ const T = {
     eyebrow: 'Inca Paqo Training School',
     heroAlt: 'Siete Chumpi Khuyas, piedras sagradas talladas, sobre una manta andina',
     intro: 'Iniciaciones y enseñanzas del linaje Huallpa para quienes sienten el llamado de la sabiduría andina.',
-    crumbs: [['/', 'Inicio']],
+    crumbs: [],
     qarpayTitle: 'Qarpay: las iniciaciones',
     qarpay: [
       'Las iniciaciones están dirigidas a quienes sienten en lo profundo de su corazón el llamado ancestral a acercarse de forma responsable, comprometida y respetuosa a estos saberes mágicos y místicos; a quienes desean comenzar a caminar la senda iniciática, o simplemente conocer nuestras culturas andinas milenarias y sus prácticas.',
@@ -76,7 +76,7 @@ const T = {
     eyebrow: 'Inca Paqo Training School',
     heroAlt: 'Seven Chumpi Khuyas, carved sacred stones, on an Andean cloth',
     intro: 'Initiations and teachings of the Huallpa lineage for those who feel the call of Andean wisdom.',
-    crumbs: [['/en/', 'Home']],
+    crumbs: [],
     qarpayTitle: 'Qarpay: the initiations',
     qarpay: [
       'The initiations are for those who feel, deep in their hearts, the ancestral call to approach this magical and mystical knowledge in a responsible, committed and respectful way; for those who wish to begin walking the path of initiation, or simply to get to know our ancient Andean cultures and their practices.',

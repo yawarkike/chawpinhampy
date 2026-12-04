@@ -146,7 +146,7 @@ const overview = (lang) => {
     title: c.title,
     description: c.description,
     body: `
-${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: w.intro, crumbs: [[url(lang, 'home'), c.home]], alt: c.heroAlt, image: { src: '/assets/img/wachuma-paisaje-1376.webp', pos: '30% 50%' } })}
+${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: w.intro, alt: c.heroAlt, image: { src: '/assets/img/wachuma-paisaje-1376.webp', pos: '30% 50%' } })}
 
 <section class="section" id="wachuma">
   <div class="wrap split wide-left">
@@ -233,7 +233,7 @@ const placePage = (key) => (lang) => {
 <section class="page-hero">
   <picture><img src="${PHOTOS[key].src}" alt="${p.name}" fetchpriority="high" decoding="async" style="object-position:${PHOTOS[key].pos}"></picture>
   <div class="wrap">
-    <p class="breadcrumb"><a href="${url(lang, 'home')}">${c.home}</a> / <a href="${url(lang, 'caminatas')}">${c.walks}</a></p>
+    <p class="breadcrumb"><a href="${url(lang, 'caminatas')}">${c.walks}</a></p>
     <p class="eyebrow">${p.meaning}</p><h1>${p.name}</h1><p>${p.intro}</p>
   </div>
 </section>
