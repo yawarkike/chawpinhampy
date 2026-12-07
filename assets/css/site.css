@@ -443,3 +443,14 @@ ul.clean li::marker { color: var(--oro); }
 .to-top.show { opacity: 1; visibility: visible; transform: none; }
 .to-top:hover { background: var(--oro); color: var(--noche); }
 @media (max-width: 700px) { .to-top { right: 14px; bottom: 14px; width: 44px; height: 44px; } }
+
+/* Iniciación con Tomasa (Inka Medicina) */
+#tomasa .split + .nusta, #tomasa .nusta + .split { margin-top: clamp(40px, 6vw, 72px); }
+.tomasa-sub { font-family: var(--f-title); font-style: italic; font-size: 1.35rem; color: var(--laguna); }
+.nusta { max-width: 860px; }
+.nustas { columns: 2 300px; column-gap: 40px; padding-left: 1.4em; margin: 1.2em 0 1.4em; }
+.nustas li { break-inside: avoid; margin-bottom: .55em; }
+.nustas li::marker { color: var(--oro); font-weight: 700; }
+.tomasa-points { list-style: none; padding: 0; }
+.tomasa-points li { position: relative; padding-left: 1.6em; margin-bottom: .6em; }
+.tomasa-points li::before { content: "◆"; position: absolute; left: 0; color: var(--oro); font-size: .8em; top: .2em; }

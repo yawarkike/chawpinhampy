@@ -1,5 +1,6 @@
 import { url, wa, site, ausangatePicture, waButton, divider, chakana, placeCards } from '../components.mjs';
 import { services } from '../services.mjs';
+import { tomasaCard } from '../tomasa.mjs';
 
 const T = {
   es: {
@@ -158,13 +159,13 @@ const build = (lang) => {
       <p>${c.medIntro}</p>
     </div>
     <div class="grid grid-3">
-      ${services.map((s) => `
+      ${services.map((s) => s.id === 'wasi-hucha-pichay' ? tomasaCard(lang) : { id: s.id, q: s.q, ...s[lang], msg: c.bookMsg(`${s.q} (${s[lang].name})`) }).map((s) => `
       <article class="card service reveal">
         <p class="q-name">${s.q.toUpperCase()}</p>
-        <h3>${s[lang].name}</h3>
-        <p>${s[lang].short}</p>
+        <h3>${s.name}</h3>
+        <p>${s.short}</p>
         <div class="actions">
-          <a class="btn btn-sm btn-primary" href="${wa(c.bookMsg(`${s.q} (${s[lang].name})`))}">${c.book}</a>
+          <a class="btn btn-sm btn-primary" href="${wa(s.msg)}">${c.book}</a>
           <a class="btn btn-sm btn-ghost" href="${url(lang, 'medicina')}#${s.id}">${c.readMore}</a>
         </div>
       </article>`).join('')}

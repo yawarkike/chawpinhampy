@@ -1,5 +1,6 @@
 import { url, wa, pageHero, waButton, divider, chakana } from '../components.mjs';
 import { services } from '../services.mjs';
+import { tomasaSection } from '../tomasa.mjs';
 
 const T = {
   es: {
@@ -85,6 +86,7 @@ ${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumb
     </div>
   </div>
 </section>
+${tomasaSection(lang)}
 
 <section class="section-tight" id="sami">
   <div class="wrap">
