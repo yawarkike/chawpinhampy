@@ -13,6 +13,10 @@ export const site = {
   instagram: '', // ej. 'https://instagram.com/chawpinhampy'
   facebook: '',
 
+  // Código de verificación de Google Search Console (método "Etiqueta HTML").
+  // Pega aquí solo el valor de content="...", ej. 'abc123XYZ'. Vacío = no se agrega.
+  googleVerification: '_ZfKqU9-EBKa2kZbGrqydkCgWUR-mSCg3CewUVIf5iM',
+
   // Segunda etapa: tienda.chawpinhampy.com y aula.chawpinhampy.com (aún sin enlaces en el sitio).
 };
 

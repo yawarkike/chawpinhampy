@@ -5,6 +5,7 @@ import { tomasaSection } from '../tomasa.mjs';
 const T = {
   es: {
     title: 'Inka Medicina',
+    seoTitle: 'Inka Medicina: ceremonias andinas en Cusco',
     description: 'Lectura de coca, ofrendas a la Pachamama, ceremonias de prosperidad, recuperación del alma, limpiezas espirituales y Sami con Willkamaru Huallpa.',
     eyebrow: 'Ceremonias y sanación andina',
     heroAlt: 'Willkamaru Huallpa soplando una ofrenda envuelta en tela frente a las montañas',
@@ -35,6 +36,7 @@ const T = {
   },
   en: {
     title: 'Inka Medicine',
+    seoTitle: 'Inka Medicine: Andean Ceremonies in Cusco',
     description: 'Coca leaf reading, offerings to Pachamama, prosperity ceremonies, soul retrieval, spiritual cleansings and Sami with Willkamaru Huallpa.',
     eyebrow: 'Andean ceremonies and healing',
     heroAlt: 'Willkamaru Huallpa blowing his prayer into a cloth-wrapped offering before the mountains',
@@ -69,6 +71,7 @@ const build = (lang) => {
   const c = T[lang];
   return {
     title: c.title,
+    seoTitle: c.seoTitle,
     description: c.description,
     body: `
 ${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumbs, alt: c.heroAlt, image: { src: '/assets/img/medicina-hero-1179.webp', pos: '30% 30%', cls: 'text-right' } })}

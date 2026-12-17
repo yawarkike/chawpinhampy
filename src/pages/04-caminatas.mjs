@@ -94,6 +94,9 @@ const L = {
   es: {
     home: 'Inicio', walks: 'Caminatas con Wachuma',
     title: 'Caminatas con Wachuma',
+    seoTitle: 'Caminatas con Wachuma (San Pedro) en Cusco',
+    placeSeo: (n) => `${n}: caminata con Wachuma en Cusco`,
+    descSuffix: 'Con Willkamaru Huallpa, en el Cusco. Reserva por WhatsApp.',
     placesTitle: 'Lugares sagrados',
     heroAlt: 'Un cactus Wachuma en una ladera, frente a las montañas del Cusco al amanecer',
     flowerAlt: 'Flores blancas de la Wachuma abiertas bajo el cielo azul',
@@ -117,6 +120,9 @@ const L = {
   en: {
     home: 'Home', walks: 'Wachuma Hikes',
     title: 'Wachuma Hikes',
+    seoTitle: 'Wachuma (San Pedro) Ceremony Hikes in Cusco',
+    placeSeo: (n) => `${n}: Wachuma Hike in Cusco, Peru`,
+    descSuffix: 'With Willkamaru Huallpa in Cusco, Peru. Book on WhatsApp.',
     placesTitle: 'Sacred places',
     heroAlt: 'A Wachuma cactus on a hillside facing the mountains of Cusco at dawn',
     flowerAlt: 'White Wachuma flowers open against a blue sky',
@@ -144,6 +150,7 @@ const overview = (lang) => {
   const w = W[lang];
   return {
     title: c.title,
+    seoTitle: c.seoTitle,
     description: c.description,
     body: `
 ${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: w.intro, alt: c.heroAlt, image: { src: '/assets/img/wachuma-paisaje-1376.webp', pos: '30% 50%' } })}
@@ -228,7 +235,9 @@ const placePage = (key) => (lang) => {
   const others = Object.keys(P).filter((k) => k !== key);
   return {
     title: `${p.name} · ${c.title}`,
-    description: `${p.intro}`,
+    seoTitle: c.placeSeo(p.name),
+    name: p.name,
+    description: `${p.intro} ${c.descSuffix}`,
     body: `
 <section class="page-hero">
   <picture><img src="${PHOTOS[key].src}" alt="${p.name}" fetchpriority="high" decoding="async" style="object-position:${PHOTOS[key].pos}"></picture>

@@ -4,7 +4,7 @@ import { tomasaCard } from '../tomasa.mjs';
 
 const T = {
   es: {
-    title: 'La medicina del centro',
+    title: 'Medicina andina y caminatas con Wachuma en Cusco',
     description: 'Chawpin Hampy: sanación andina con Willkamaru Huallpa, Wak’a Kamayuq del Cusco. Caminatas con Wachuma, Inka Medicina y Escuela Inca Paqo.',
     heroAlt: 'El nevado Ausangate y su laguna turquesa, en el Cusco',
     eyebrow: 'Sabiduría ancestral de los Andes',
@@ -52,7 +52,7 @@ const T = {
     cta: 'Escríbenos por WhatsApp y cuéntanos qué buscas. Te responderemos con calma y te ayudaremos a encontrar la medicina que necesitas en este momento.',
   },
   en: {
-    title: 'The medicine of the center',
+    title: 'Andean Medicine and Wachuma Hikes in Cusco, Peru',
     description: 'Chawpin Hampy: Andean healing with Willkamaru Huallpa, Wak’a Kamayuq from Cusco. Wachuma hikes, Inka Medicine and the Inca Paqo Training School.',
     heroAlt: 'Ausangate mountain and its turquoise lagoon, in Cusco',
     eyebrow: 'Ancestral wisdom of the Andes',

@@ -38,11 +38,18 @@ cpSync(join(root, 'public'), dist, { recursive: true });
 const notFound = await import(join(root, 'src', 'notfound.mjs'));
 writeFileSync(join(dist, '404.html'), notFound.default());
 
-// Sitemap
-const urls = Object.values(routes).flatMap((r) => [r.es, r.en]);
+// Sitemap, con la versión en el otro idioma de cada página (hreflang)
+const today = new Date().toISOString().slice(0, 10);
+const entry = (r, lang) => `  <url>
+    <loc>${site.domain}${r[lang]}</loc>
+    <lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="${site.domain}${r.es}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${site.domain}${r.en}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${site.domain}${r.es}"/>
+  </url>`;
 writeFileSync(join(dist, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map((u) => `  <url><loc>${site.domain}${u}</loc></url>`).join('\n') + '\n</urlset>\n');
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+  Object.values(routes).flatMap((r) => [entry(r, 'es'), entry(r, 'en')]).join('\n') + '\n</urlset>\n');
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
 
 console.log(`Listo: ${count} páginas en dist/`);

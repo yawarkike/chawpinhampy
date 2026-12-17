@@ -21,6 +21,7 @@ const ui = {
     rights: 'Todos los derechos reservados.',
     waFloat: 'Escríbenos por WhatsApp',
     toTop: 'Volver arriba',
+    ogAlt: 'El nevado Ausangate y su laguna turquesa, en el Cusco',
   },
   en: {
     nav: [
@@ -42,6 +43,7 @@ const ui = {
     rights: 'All rights reserved.',
     waFloat: 'Message us on WhatsApp',
     toTop: 'Back to top',
+    ogAlt: 'The snow-capped Ausangate and its turquoise lagoon, in Cusco',
   },
 };
 
@@ -55,11 +57,12 @@ export const divider = () => `<div class="divider" aria-hidden="true"><span></sp
 const waIcon = `<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.8 1.5 5.9 1.5 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.3c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.5 10.5 0 0 1-1.6-5.6C5.2 9.8 10 5.1 16 5.1s10.7 4.7 10.7 10.6S21.9 26.3 16 26.3zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.3.2-1.5c0-.1-.3-.2-.6-.3z"/></svg>`;
 export const waIconSvg = waIcon;
 
-export function page({ lang, key, title, description, body, bodyClass = '' }) {
+export function page({ lang, key, title, seoTitle, name, description, body, bodyClass = '' }) {
   const u = ui[lang];
   const other = lang === 'es' ? 'en' : 'es';
   const path = routes[key][lang];
-  const fullTitle = key === 'home' ? `${site.name} · ${title}` : `${title} · ${site.name}`;
+  const headTitle = seoTitle || title;
+  const fullTitle = key === 'home' ? `${site.name} · ${headTitle}` : `${headTitle} · ${site.name}`;
   const navItems = u.nav.map(([k, label]) =>
     `<li><a href="${url(lang, k)}"${k === key || (key !== 'home' && k !== 'home' && routes[key][lang].startsWith(routes[k][lang])) ? ' aria-current="page"' : ''}>${label}</a></li>`
   ).join('');
@@ -80,12 +83,20 @@ export function page({ lang, key, title, description, body, bodyClass = '' }) {
 <link rel="alternate" hreflang="es" href="${site.domain}${routes[key].es}">
 <link rel="alternate" hreflang="en" href="${site.domain}${routes[key].en}">
 <link rel="alternate" hreflang="x-default" href="${site.domain}${routes[key].es}">
-<meta property="og:type" content="website">
+<meta name="robots" content="index, follow, max-image-preview:large">
+${site.googleVerification ? `<meta name="google-site-verification" content="${site.googleVerification}">\n` : ''}<meta property="og:type" content="website">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${fullTitle}">
 <meta property="og:description" content="${description}">
+<meta property="og:url" content="${site.domain}${path}">
 <meta property="og:image" content="${site.domain}/assets/img/og-ausangate.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="576">
+<meta property="og:image:alt" content="${u.ogAlt}">
 <meta property="og:locale" content="${lang === 'es' ? 'es_PE' : 'en_US'}">
+<meta property="og:locale:alternate" content="${lang === 'es' ? 'en_US' : 'es_PE'}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${structuredData({ lang, key, name: name || title, description })}</script>
 <meta name="theme-color" content="#1E2A2F">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,6 +155,62 @@ ${body}
 </body>
 </html>
 `;
+}
+
+// Datos estructurados (schema.org) para que Google entienda quiénes somos,
+// dónde estamos y cómo se ordenan las páginas (migas de pan en los resultados).
+function structuredData({ lang, key, name, description }) {
+  const u = ui[lang];
+  const abs = (p) => `${site.domain}${p}`;
+  const org = {
+    '@type': 'LocalBusiness',
+    '@id': `${site.domain}/#chawpinhampy`,
+    name: site.name,
+    url: abs(routes.home[lang]),
+    description: u.tagline,
+    image: abs('/assets/img/og-ausangate.jpg'),
+    logo: abs('/favicon.svg'),
+    telephone: `+${site.whatsapp}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Cusco', addressRegion: 'Cusco', addressCountry: 'PE' },
+    areaServed: 'Cusco, Perú',
+    founder: { '@id': `${site.domain}/#willkamaru` },
+    sameAs: [site.instagram, site.facebook].filter(Boolean),
+  };
+  const person = {
+    '@type': 'Person',
+    '@id': `${site.domain}/#willkamaru`,
+    name: 'Willkamaru Huallpa',
+    jobTitle: 'Wak’a Kamayuq',
+    url: abs(routes.willkamaru[lang]),
+    image: abs('/assets/img/wk-hero-1200.webp'),
+    worksFor: { '@id': `${site.domain}/#chawpinhampy` },
+    homeLocation: { '@type': 'Place', name: 'Cusco, Perú' },
+  };
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${site.domain}/#website`,
+    name: site.name,
+    url: abs('/'),
+    inLanguage: ['es', 'en'],
+    publisher: { '@id': `${site.domain}/#chawpinhampy` },
+  };
+  const graph = [org, person, website];
+  if (key !== 'home') {
+    // Página padre: la ruta más larga que contiene a esta (ej. /caminatas/ para /caminatas/ausangate/).
+    const path = routes[key][lang];
+    const parent = Object.keys(routes)
+      .filter((k) => k !== 'home' && k !== key && path.startsWith(routes[k][lang]))
+      .sort((a, b) => routes[b][lang].length - routes[a][lang].length)[0];
+    const label = (k) => (u.nav.find(([nk]) => nk === k) || [])[1] || k;
+    const items = [[label('home'), routes.home[lang]]];
+    if (parent) items.push([label(parent), routes[parent][lang]]);
+    items.push([name, path]);
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: items.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(p) })),
+    });
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
 export const BUILD_ID = Date.now().toString(36);
