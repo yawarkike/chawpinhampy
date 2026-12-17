@@ -3,6 +3,7 @@ import { url, pageHero, waButton, divider, chakana } from '../components.mjs';
 const T = {
   es: {
     title: 'Willkamaru Huallpa',
+    seoTitle: 'Willkamaru Huallpa, Wak’a Kamayuq del Cusco',
     description: 'Willkamaru Huallpa, Wak’a Kamayuq y Altomisayuq del Cusco, guardián de los antiguos oráculos andinos y del linaje Huallpa.',
     eyebrow: 'Wak’a Kamayuq · Cusco, Perú',
     intro: 'Guardián de los antiguos oráculos andinos y voz de las Wak’as.',
@@ -43,6 +44,7 @@ const T = {
   },
   en: {
     title: 'Willkamaru Huallpa',
+    seoTitle: 'Willkamaru Huallpa, Wak’a Kamayuq from Cusco',
     description: 'Willkamaru Huallpa, Wak’a Kamayuq and Altomisayuq from Cusco, guardian of the ancient Andean oracles and of the Huallpa lineage.',
     intro: 'Guardian of the ancient Andean oracles and voice of the Wak’as.',
     crumbs: [],
@@ -86,6 +88,7 @@ const build = (lang) => {
   const c = T[lang];
   return {
     title: c.title,
+    seoTitle: c.seoTitle,
     description: c.description,
     body: `
 ${pageHero({ title: 'Willkamaru Huallpa', intro: c.intro, crumbs: c.crumbs, alt: c.altHero, image: { src: '/assets/img/wk-hero-1200.webp', pos: '55% 35%' }, actions: `<a class="btn btn-primary" href="${url(lang, 'caminatas')}">${c.walksBtn}</a>` })}

@@ -29,6 +29,13 @@ Para verlo: `npx serve dist` o `python3 -m http.server -d dist`.
 2. Hostinger (hPanel → Avanzado → GIT) descarga la rama `hostinger` en `public_html`.
 3. Con la implementación automática activada (webhook), Hostinger se actualiza solo en cuanto cambia la rama `hostinger`.
 
+## SEO (Google)
+
+- Cada página tiene título, descripción, canonical, versiones ES/EN (hreflang), Open Graph y datos estructurados (schema.org) generados en `src/layout.mjs`.
+- `seoTitle` en una página cambia solo el título que ve Google, no el de la portada.
+- `sitemap.xml` y `robots.txt` se generan solos al publicar.
+- Para Google Search Console: pega el código de verificación en `googleVerification` de `src/config.mjs` (o verifica por DNS en Hostinger) y envía `https://chawpinhampy.com/sitemap.xml`.
+
 ## Pendiente
 
 - Número de WhatsApp, correo e Instagram en `src/config.mjs`.

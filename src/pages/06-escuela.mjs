@@ -26,6 +26,7 @@ const principles = [
 const T = {
   es: {
     title: 'Escuela Inca Paqo',
+    seoTitle: 'Escuela Inca Paqo: iniciaciones andinas en Cusco',
     description: 'Inca Paqo Training School: Qarpay, iniciaciones de las Wak’as, Chumpi Khuyas, talleres y los principios del Tawantinsuyu con Willkamaru Huallpa.',
     eyebrow: 'Inca Paqo Training School',
     heroAlt: 'Siete Chumpi Khuyas, piedras sagradas talladas, sobre una manta andina',
@@ -72,6 +73,7 @@ const T = {
   },
   en: {
     title: 'Inca Paqo School',
+    seoTitle: 'Inca Paqo School: Andean Initiations in Cusco',
     description: 'Inca Paqo Training School: Qarpay, initiations of the Wak’as, Chumpi Khuyas, workshops and the principles of the Tawantinsuyu with Willkamaru Huallpa.',
     eyebrow: 'Inca Paqo Training School',
     heroAlt: 'Seven Chumpi Khuyas, carved sacred stones, on an Andean cloth',
@@ -122,6 +124,7 @@ const build = (lang) => {
   const c = T[lang];
   return {
     title: c.title,
+    seoTitle: c.seoTitle,
     description: c.description,
     body: `
 ${pageHero({ eyebrow: c.eyebrow, title: c.title, intro: c.intro, crumbs: c.crumbs, alt: c.heroAlt, image: { src: '/assets/img/escuela-chumpis-1376.webp', pos: '50% 50%' } })}
